@@ -1,711 +1,918 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Word Arena 單字競技場</title>
+  <title>Hero Reading Arena 英雄閱讀理解競技場</title>
   <style>
     :root {
-      --bg-dark: #0d1117;
-      --panel-bg: #161b22;
-      --border-color: #30363d;
-      --accent-blue: #58a6ff;
-      --accent-green: #3fb950;
-      --accent-red: #f85149;
-      --accent-gold: #d29922;
-      --text-main: #c9d1d9;
-      --text-muted: #8b949e;
+      --bg-color: #121826;
+      --card-bg: #1e293b;
+      --panel-bg: #0f172a;
+      --border-color: #334155;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --accent-blue: #38bdf8;
+      --accent-green: #4ade80;
+      --accent-red: #f87171;
+      --accent-gold: #facc15;
+      --highlight-bg: rgba(250, 204, 21, 0.25);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      /* 採用清晰易讀的無襯線字體，對閱讀障礙學生較友善 */
+      font-family: 'Verdana', 'Segoe UI', 'Noto Sans TC', sans-serif;
     }
 
     body {
-      background-color: var(--bg-dark);
+      background-color: var(--bg-color);
       color: var(--text-main);
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      overflow: hidden;
+      padding: 12px;
+      line-height: 1.6;
     }
 
-    .arena-container {
+    .game-wrapper {
       width: 100%;
-      max-width: 680px;
-      background: var(--panel-bg);
+      max-width: 760px;
+      background: var(--card-bg);
       border: 2px solid var(--border-color);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
       position: relative;
     }
 
-    /* 頂部資訊列 */
-    .top-bar {
+    /* 頂部狀態列 */
+    .header-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-color);
-      font-weight: bold;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--border-color);
     }
 
-    .stage-badge {
-      background: rgba(88, 166, 255, 0.15);
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
       color: var(--accent-blue);
-      padding: 4px 12px;
-      border-radius: 20px;
       border: 1px solid var(--accent-blue);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 0.95rem;
     }
 
-    .combo-badge {
-      color: var(--accent-gold);
-      font-size: 1.1rem;
-      transition: transform 0.1s;
+    .controls-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
     }
 
-    .combo-pop {
-      transform: scale(1.3);
+    .tool-btn {
+      background: var(--panel-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: bold;
+      transition: 0.15s;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--accent-blue);
     }
 
     /* 戰鬥舞台 */
-    .battle-stage {
+    .battle-arena {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #090c10;
-      border-radius: 12px;
-      padding: 24px 20px;
-      margin-bottom: 20px;
+      background: var(--panel-bg);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
       border: 1px solid var(--border-color);
-      position: relative;
     }
 
-    .fighter {
-      width: 42%;
+    .unit-box {
+      width: 44%;
       text-align: center;
       position: relative;
     }
 
-    .avatar {
-      font-size: 4rem;
-      margin-bottom: 8px;
+    .unit-avatar {
+      font-size: 3.6rem;
+      line-height: 1.1;
+      margin-bottom: 6px;
       display: inline-block;
-      transition: transform 0.15s;
     }
 
-    .fighter-name {
+    .unit-name {
       font-weight: bold;
-      margin-bottom: 8px;
-      font-size: 1.05rem;
+      font-size: 1rem;
+      margin-bottom: 6px;
     }
 
-    /* 血條 */
-    .hp-bar-bg {
+    .bar-bg {
       width: 100%;
-      height: 14px;
-      background: #21262d;
-      border-radius: 7px;
+      height: 16px;
+      background: #334155;
+      border-radius: 8px;
       overflow: hidden;
-      border: 1px solid #30363d;
+      margin-bottom: 4px;
     }
 
-    .hp-bar-fill {
+    .bar-fill {
       height: 100%;
-      transition: width 0.25s ease-out;
+      transition: width 0.3s ease;
     }
 
-    .player-hp { background: var(--accent-green); }
-    .enemy-hp { background: var(--accent-red); }
+    .hp-hero { background: var(--accent-green); }
+    .hp-monster { background: var(--accent-red); }
+    .mp-hero { background: var(--accent-blue); }
 
-    .hp-text {
+    .bar-label {
       font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 4px;
+      color: var(--text-sub);
+      margin-bottom: 6px;
     }
 
-    /* 敵人蓄力攻擊條 */
-    .attack-timer-bg {
-      width: 100%;
-      height: 6px;
-      background: #21262d;
-      border-radius: 3px;
-      margin-top: 8px;
-      overflow: hidden;
-    }
-
-    .attack-timer-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--accent-gold);
-    }
-
-    .vs-text {
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: var(--text-muted);
-      font-style: italic;
-    }
-
-    /* 單字題目區 */
-    .word-box {
-      text-align: center;
-      margin-bottom: 20px;
-      padding: 18px;
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 12px;
-      border: 1px dashed var(--border-color);
-    }
-
-    .word-meaning {
-      font-size: 1.35rem;
-      color: var(--accent-blue);
-      font-weight: bold;
-      margin-bottom: 10px;
-    }
-
-    .word-target {
-      font-size: 2.2rem;
-      letter-spacing: 3px;
-      font-family: 'Courier New', Courier, monospace;
-      font-weight: bold;
-    }
-
-    .char-correct {
-      color: var(--accent-green);
-      text-shadow: 0 0 8px rgba(63, 185, 80, 0.5);
-    }
-
-    .char-wrong {
-      color: var(--accent-red);
-      text-decoration: underline;
-    }
-
-    /* 輸入框 */
-    .input-area {
-      text-align: center;
-    }
-
-    #word-input {
-      width: 100%;
-      padding: 14px;
+    .vs-badge {
       font-size: 1.4rem;
-      text-align: center;
-      background: #0d1117;
-      border: 2px solid var(--accent-blue);
-      border-radius: 10px;
+      font-weight: 900;
+      color: var(--accent-gold);
+    }
+
+    /* 英雄技能列 */
+    .skill-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .skill-info {
+      font-size: 0.95rem;
+      color: var(--text-sub);
+    }
+
+    .skill-btn {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
       color: #fff;
-      outline: none;
-      letter-spacing: 2px;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s;
     }
 
-    #word-input:focus {
-      box-shadow: 0 0 15px rgba(88, 166, 255, 0.35);
+    .skill-btn:disabled {
+      background: #475569;
+      color: #94a3b8;
+      cursor: not-allowed;
     }
 
-    .hint-text {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 10px;
+    /* 閱讀理解短文區 (SEN 友善排版：大字體、高行距、關鍵字高亮) */
+    .passage-card {
+      background: var(--panel-bg);
+      border: 2px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
     }
 
-    /* 浮動傷害數字 */
-    .damage-float {
+    .passage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .passage-title {
+      color: var(--accent-gold);
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .tts-btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tts-btn:hover { background: #1d4ed8; }
+
+    .passage-text {
+      font-size: 1.25rem;
+      line-height: 1.85;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+
+    .kw {
+      background: var(--highlight-bg);
+      color: var(--accent-gold);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    /* 題目與選項區 */
+    .question-box {
+      margin-bottom: 12px;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: var(--accent-blue);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .options-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .option-btn {
+      background: var(--panel-bg);
+      color: var(--text-main);
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 1.05rem;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.15s;
+      font-weight: bold;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .option-btn.correct {
+      background: rgba(74, 222, 128, 0.2);
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+    }
+
+    .option-btn.wrong {
+      background: rgba(248, 113, 113, 0.2);
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+    }
+
+    .option-btn.eliminated {
+      opacity: 0.3;
+      text-decoration: line-through;
+      pointer-events: none;
+    }
+
+    /* 提示與回饋訊息 */
+    .feedback-banner {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      text-align: center;
+      display: none;
+    }
+
+    /* 傷害數字與震動動畫 */
+    .dmg-popup {
       position: absolute;
-      top: 10px;
+      top: 0;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       font-weight: 900;
       pointer-events: none;
-      animation: floatUp 0.8s ease-out forwards;
+      animation: popFloat 0.9s ease-out forwards;
     }
 
-    @keyframes floatUp {
+    @keyframes popFloat {
       0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -45px) scale(1.2); }
+      100% { opacity: 0; transform: translate(-50%, -40px) scale(1.25); }
     }
 
-    /* 受擊震動動畫 */
     .shake {
-      animation: shakeAnim 0.35s ease-in-out;
+      animation: shakeUnit 0.35s ease-in-out;
     }
 
-    @keyframes shakeAnim {
+    @keyframes shakeUnit {
       0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-10px) rotate(-5deg); }
-      40% { transform: translateX(10px) rotate(5deg); }
-      60% { transform: translateX(-8px); }
-      80% { transform: translateX(8px); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-6px); }
     }
 
-    /* 遮罩選單 (開始 / 結束畫面) */
+    /* 選英雄與結算遮罩 */
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(13, 17, 23, 0.94);
-      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.97);
+      border-radius: 18px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
+      padding: 24px;
       text-align: center;
-      padding: 30px;
-      z-index: 10;
+      z-index: 20;
     }
 
-    .overlay.hidden {
-      display: none;
-    }
+    .overlay.hidden { display: none; }
 
     .overlay h1 {
-      font-size: 2.4rem;
-      margin-bottom: 12px;
-      background: linear-gradient(90deg, #58a6ff, #3fb950);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: 2rem;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
     }
 
     .overlay p {
-      color: var(--text-muted);
-      margin-bottom: 24px;
-      line-height: 1.6;
-      max-width: 440px;
-    }
-
-    .difficulty-group {
-      display: flex;
-      gap: 12px;
+      color: var(--text-sub);
       margin-bottom: 20px;
+      max-width: 520px;
+      font-size: 1rem;
     }
 
-    .btn {
-      padding: 12px 24px;
-      font-size: 1.05rem;
-      font-weight: bold;
-      border: none;
-      border-radius: 8px;
+    .hero-select-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      width: 100%;
+      max-width: 640px;
+    }
+
+    @media (min-width: 600px) {
+      .hero-select-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .hero-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px;
       cursor: pointer;
-      transition: transform 0.1s, opacity 0.2s;
-      color: #fff;
+      transition: 0.2s;
     }
 
-    .btn:hover { opacity: 0.9; transform: translateY(-2px); }
-    .btn:active { transform: translateY(0); }
-    .btn-easy { background: var(--accent-green); }
-    .btn-normal { background: var(--accent-blue); }
-    .btn-hard { background: var(--accent-red); }
+    .hero-card:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-4px);
+    }
+
+    .hero-card .icon { font-size: 3rem; margin-bottom: 8px; }
+    .hero-card .title { font-weight: bold; font-size: 1.1rem; color: var(--accent-blue); margin-bottom: 6px; }
+    .hero-card .desc { font-size: 0.85rem; color: var(--text-sub); }
   </style>
 </head>
 <body>
 
-  <div class="arena-container" id="arena-box">
-    <!-- 頂部狀態列 -->
-    <div class="top-bar">
-      <div class="stage-badge" id="stage-display">STAGE 1</div>
-      <div class="combo-badge" id="combo-display">COMBO x0</div>
-      <div>分數: <span id="score-display">0</span></div>
-    </div>
-
-    <!-- 戰鬥畫面 -->
-    <div class="battle-stage">
-      <!-- 玩家 -->
-      <div class="fighter" id="player-box">
-        <div class="avatar" id="player-avatar">🧙‍♂️</div>
-        <div class="fighter-name">單字勇者 (你)</div>
-        <div class="hp-bar-bg">
-          <div class="hp-bar-fill player-hp" id="player-hp-bar" style="width: 100%;"></div>
-        </div>
-        <div class="hp-text" id="player-hp-text">HP: 100 / 100</div>
-      </div>
-
-      <div class="vs-text">VS</div>
-
-      <!-- 敵人 -->
-      <div class="fighter" id="enemy-box">
-        <div class="avatar" id="enemy-avatar">👾</div>
-        <div class="fighter-name" id="enemy-name">史萊姆怪</div>
-        <div class="hp-bar-bg">
-          <div class="hp-bar-fill enemy-hp" id="enemy-hp-bar" style="width: 100%;"></div>
-        </div>
-        <div class="hp-text" id="enemy-hp-text">HP: 60 / 60</div>
-        <!-- 敵人攻擊蓄力條 -->
-        <div class="attack-timer-bg" title="敵人攻擊蓄力條">
-          <div class="attack-timer-fill" id="enemy-attack-bar"></div>
+  <div class="game-wrapper">
+    <!-- 頂部資訊與輔助工具列 -->
+    <div class="header-bar">
+      <div class="badge" id="stage-badge">關卡 1 / 5</div>
+      <div class="controls-group">
+        <button class="tool-btn" id="speed-btn" onclick="toggleSpeechRate()">🐢 語速：正常</button>
+        <button class="tool-btn" id="highlight-btn" onclick="toggleHighlight()">💡 重點提示：開</button>
+        <div class="badge" style="color: var(--accent-gold); border-color: var(--accent-gold);">
+          連擊 x<span id="combo-text">0</span>
         </div>
       </div>
     </div>
 
-    <!-- 單字提示與即時比對 -->
-    <div class="word-box">
-      <div class="word-meaning" id="word-meaning">準備開始...</div>
-      <div class="word-target" id="word-target">READY</div>
+    <!-- 戰鬥雙方狀態 -->
+    <div class="battle-arena">
+      <!-- 英雄 -->
+      <div class="unit-box" id="hero-box">
+        <div class="unit-avatar" id="hero-avatar">🛡️</div>
+        <div class="unit-name" id="hero-name">聖光騎士</div>
+        <div class="bar-bg"><div class="bar-fill hp-hero" id="hero-hp-bar" style="width: 100%;"></div></div>
+        <div class="bar-label" id="hero-hp-text">生命 HP: 100 / 100</div>
+        <div class="bar-bg" style="height: 10px;"><div class="bar-fill mp-hero" id="hero-mp-bar" style="width: 0%;"></div></div>
+        <div class="bar-label" id="hero-mp-text">能量 MP: 0 / 100</div>
+      </div>
+
+      <div class="vs-badge">VS</div>
+
+      <!-- 怪物 -->
+      <div class="unit-box" id="monster-box">
+        <div class="unit-avatar" id="monster-avatar">👾</div>
+        <div class="unit-name" id="monster-name">語法史萊姆</div>
+        <div class="bar-bg"><div class="bar-fill hp-monster" id="monster-hp-bar" style="width: 100%;"></div></div>
+        <div class="bar-label" id="monster-hp-text">生命 HP: 60 / 60</div>
+        <div class="bar-label" style="color: var(--accent-red);" id="monster-atk-text">攻擊力: 15</div>
+      </div>
     </div>
 
-    <!-- 輸入框 -->
-    <div class="input-area">
-      <input type="text" id="word-input" placeholder="輸入上方英文單字發動攻擊..." autocomplete="off" spellcheck="false" disabled />
-      <div class="hint-text">💡 提示：連續答對可累積 Combo 提高傷害；按 <b>Esc</b> 可跳過卡住的單字（會重置 Combo）</div>
+    <!-- 英雄專屬技能列 -->
+    <div class="skill-bar">
+      <div class="skill-info" id="skill-desc">集滿 100 能量可發動英雄專屬技能！</div>
+      <button class="skill-btn" id="use-skill-btn" onclick="activateHeroSkill()" disabled>⚡ 發動技能 (需 100 MP)</button>
     </div>
 
-    <!-- 開始 / 結算遮罩 -->
+    <!-- 閱讀短文區 -->
+    <div class="passage-card">
+      <div class="passage-header">
+        <span class="passage-title">📖 閱讀短文 (Read the story)</span>
+        <button class="tts-btn" onclick="speakPassage()">🔊 朗讀短文</button>
+      </div>
+      <div class="passage-text" id="passage-text"></div>
+    </div>
+
+    <!-- 理解問題與四選一按鈕 -->
+    <div class="question-box">
+      <div class="question-text">
+        <span id="question-text">問題載入中...</span>
+        <button class="tts-btn" style="background:#0d9488;" onclick="speakQuestion()">🔊 朗讀題目</button>
+      </div>
+      <div class="options-grid" id="options-grid"></div>
+      <div class="feedback-banner" id="feedback-banner"></div>
+    </div>
+
+    <!-- 英雄選擇 / 遊戲結束畫面 -->
     <div class="overlay" id="overlay-screen">
-      <h1 id="overlay-title">WORD ARENA ⚔️</h1>
-      <p id="overlay-desc">
-        在敵人蓄力條滿格前，快速拼出正確的英文單字發動攻擊！<br>
-        連擊數（Combo）越高，造成的魔法傷害越強大！
+      <h1 id="overlay-title">⚔️ 英雄閱讀理解競技場</h1>
+      <p id="overlay-subtitle">
+        讀懂英文短文並答對問題，就能指揮英雄攻擊怪物！<br>
+        可隨時點擊 <b>🔊 朗讀</b> 聆聽英文發音，請先選擇你的出戰英雄：
       </p>
-      <div class="difficulty-group">
-        <button class="btn btn-easy" onclick="startGame('easy')">初級 (基礎單字)</button>
-        <button class="btn btn-normal" onclick="startGame('normal')">中級 (進階單字)</button>
-        <button class="btn btn-hard" onclick="startGame('hard')">地獄 (高難度長字)</button>
+      <div class="hero-select-grid" id="hero-select-grid">
+        <div class="hero-card" onclick="selectHero('knight')">
+          <div class="icon">🛡️</div>
+          <div class="title">聖光騎士</div>
+          <div class="desc">生命值高 (120 HP)<br><b>技能【聖光治癒】</b>：回復 40 點生命值</div>
+        </div>
+        <div class="hero-card" onclick="selectHero('mage')">
+          <div class="icon">🧙‍♂️</div>
+          <div class="title">烈焰法師</div>
+          <div class="desc">高爆發攻擊力<br><b>技能【火球重擊】</b>：直接對怪物造成 50 點傷害</div>
+        </div>
+        <div class="hero-card" onclick="selectHero('ranger')">
+          <div class="icon">🧝‍♀️</div>
+          <div class="title">精靈遊俠</div>
+          <div class="desc">能量累積快速<br><b>技能【鷹眼洞察】</b>：自動刪去 2 個錯誤選項</div>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    // ================= 1. 內建單字題庫 =================
-    const WORD_BANK = {
-      easy: [
-        { word: "apple", meaning: "蘋果" },
-        { word: "brave", meaning: "勇敢的" },
-        { word: "cloud", meaning: "雲朵" },
-        { word: "dream", meaning: "夢想" },
-        { word: "energy", meaning: "能量" },
-        { word: "forest", meaning: "森林" },
-        { word: "guitar", meaning: "吉他" },
-        { word: "honest", meaning: "誠實的" },
-        { word: "island", meaning: "島嶼" },
-        { word: "jungle", meaning: "叢林" },
-        { word: "knight", meaning: "騎士" },
-        { word: "memory", meaning: "記憶" },
-        { word: "planet", meaning: "行星" },
-        { word: "shadow", meaning: "影子" },
-        { word: "victory", meaning: "勝利" }
-      ],
-      normal: [
-        { word: "abandon", meaning: "放棄；遺棄" },
-        { word: "balance", meaning: "平衡" },
-        { word: "capture", meaning: "捕獲；奪取" },
-        { word: "delicate", meaning: "精緻的；脆弱的" },
-        { word: "enormous", meaning: "巨大的" },
-        { word: "flexible", meaning: "有彈性的；靈活的" },
-        { word: "generous", meaning: "慷慨的" },
-        { word: "harmony", meaning: "和諧" },
-        { word: "illusion", meaning: "幻覺；錯覺" },
-        { word: "navigate", meaning: "導航；航行" },
-        { word: "obstacle", meaning: "障礙物" },
-        { word: "precious", meaning: "珍貴的" },
-        { word: "strategy", meaning: "策略" },
-        { word: "transmit", meaning: "傳輸；傳播" },
-        { word: "withdraw", meaning: "撤退；提款" }
-      ],
-      hard: [
-        { word: "accomplish", meaning: "完成；實現" },
-        { word: "benevolent", meaning: "仁慈的；善心的" },
-        { word: "catastrophe", meaning: "大災難" },
-        { word: "deteriorate", meaning: "惡化；變壞" },
-        { word: "ephemeral", meaning: "短暫的；朝生暮死的" },
-        { word: "fluctuate", meaning: "波動；起伏" },
-        { word: "hypothesis", meaning: "假設；假說" },
-        { word: "inevitable", meaning: "不可避免的" },
-        { word: "magnificent", meaning: "壯麗的；宏偉的" },
-        { word: "nostalgia", meaning: "懷舊；鄉愁" },
-        { word: "phenomenon", meaning: "現象；奇蹟" },
-        { word: "resilience", meaning: "韌性；恢復力" },
-        { word: "spontaneous", meaning: "自發的；自然的" },
-        { word: "tremendous", meaning: "極大的；驚人的" },
-        { word: "vulnerable", meaning: "脆弱的；易受傷害的" }
-      ]
+    // ================= 1. 英雄設定 =================
+    const HEROES = {
+      knight: {
+        name: "聖光騎士",
+        avatar: "🛡️",
+        maxHp: 120,
+        baseAtk: 25,
+        mpGain: 50,
+        skillName: "聖光治癒 (+40 HP)",
+        skillDesc: "技能【聖光治癒】：回復 40 點生命值"
+      },
+      mage: {
+        name: "烈焰法師",
+        avatar: "🧙‍♂️",
+        maxHp: 90,
+        baseAtk: 32,
+        mpGain: 50,
+        skillName: "火球重擊 (50 傷害)",
+        skillDesc: "技能【火球重擊】：直接對怪物造成 50 點傷害"
+      },
+      ranger: {
+        name: "精靈遊俠",
+        avatar: "🧝‍♀️",
+        maxHp: 100,
+        baseAtk: 26,
+        mpGain: 50,
+        skillName: "鷹眼洞察 (刪去2錯題)",
+        skillDesc: "技能【鷹眼洞察】：自動幫你刪去 2 個錯誤選項"
+      }
     };
 
-    // 關卡怪物設定
+    // ================= 2. 關卡怪物設定 =================
     const MONSTERS = [
-      { name: "Lv.1 語法史萊姆", avatar: "👾", baseHp: 60, atk: 12, interval: 4500 },
-      { name: "Lv.2 拼字哥布林", avatar: "👺", baseHp: 90, atk: 16, interval: 4000 },
-      { name: "Lv.3 詞彙石像鬼", avatar: "🗿", baseHp: 130, atk: 20, interval: 3600 },
-      { name: "Lv.4 暗影死靈法師", avatar: "💀", baseHp: 170, atk: 24, interval: 3300 },
-      { name: "Lv.5 混沌單字巨龍", avatar: "🐉", baseHp: 240, atk: 30, interval: 3000 }
+      { name: "Lv.1 迷糊史萊姆", avatar: "👾", maxHp: 50, atk: 12 },
+      { name: "Lv.2 單字哥布林", avatar: "👺", maxHp: 75, atk: 15 },
+      { name: "Lv.3 森林石像怪", avatar: "🗿", maxHp: 100, atk: 18 },
+      { name: "Lv.4 暗影黑騎士", avatar: "🧛", maxHp: 125, atk: 20 },
+      { name: "Lv.5 智慧守護巨龍", avatar: "🐉", maxHp: 150, atk: 24 }
     ];
 
-    // ================= 2. 簡易音效合成器 (Web Audio API) =================
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    function playSound(type) {
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      const now = audioCtx.currentTime;
-
-      if (type === 'type') {
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(520, now);
-        gain.gain.setValueAtTime(0.05, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-        osc.start(now);
-        osc.stop(now + 0.05);
-      } else if (type === 'hit') {
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(300, now);
-        osc.frequency.exponentialRampToValueAtTime(750, now + 0.18);
-        gain.gain.setValueAtTime(0.2, now);
-        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
-        osc.start(now);
-        osc.stop(now + 0.2);
-      } else if (type === 'hurt') {
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(160, now);
-        osc.frequency.exponentialRampToValueAtTime(60, now + 0.25);
-        gain.gain.setValueAtTime(0.2, now);
-        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
-        osc.start(now);
-        osc.stop(now + 0.25);
-      } else if (type === 'win') {
-        osc.type = 'square';
-        osc.frequency.setValueAtTime(440, now);
-        osc.frequency.setValueAtTime(554, now + 0.1);
-        osc.frequency.setValueAtTime(659, now + 0.2);
-        gain.gain.setValueAtTime(0.12, now);
-        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
-        osc.start(now);
-        osc.stop(now + 0.45);
+    // ================= 3. SEN 友善英文閱讀理解題庫 =================
+    // raw: 純文字供語音朗讀；html: 帶有 <span class="kw"> 重點關鍵字標示；hint: 答錯時的中文引導提示
+    const READING_QUESTIONS = [
+      {
+        raw: "Tom has a small brown dog. Every morning, Tom gives his dog some water and dog food before going to school.",
+        html: "Tom has a small <span class='kw'>brown dog</span>. Every <span class='kw'>morning</span>, Tom gives his dog some <span class='kw'>water and dog food</span> before going to school.",
+        question: "When does Tom feed his dog?",
+        options: ["Every morning", "At night", "At school", "In the afternoon"],
+        answer: 0,
+        hint: "提示：看看黃色重點字「Every morning」，代表每天早上喔！"
+      },
+      {
+        raw: "Today is sunny and warm. Lily and her sister go to the park. They ride their bicycles and eat sweet apples under a big tree.",
+        html: "Today is <span class='kw'>sunny and warm</span>. Lily and her sister go to the <span class='kw'>park</span>. They <span class='kw'>ride their bicycles</span> and eat sweet apples under a big tree.",
+        question: "What do Lily and her sister do in the park?",
+        options: ["They swim in a pool", "They ride their bicycles", "They sleep at home", "They read books"],
+        answer: 1,
+        hint: "提示：短文第三句說 They ride their bicycles（她們騎腳踏車）。"
+      },
+      {
+        raw: "Ben likes drawing pictures. His favorite color is blue. He draws a big blue whale in his notebook and shows it to his teacher.",
+        html: "Ben likes <span class='kw'>drawing pictures</span>. His favorite color is <span class='kw'>blue</span>. He draws a <span class='kw'>big blue whale</span> in his notebook and shows it to his teacher.",
+        question: "What animal does Ben draw?",
+        options: ["A red cat", "A green frog", "A blue whale", "A yellow bird"],
+        answer: 2,
+        hint: "提示：看看短文中 blue 後面的動物單字 whale（鯨魚）。"
+      },
+      {
+        raw: "Amy is hungry after school. She goes to the kitchen. Her mom makes a yummy sandwich and a glass of milk for her.",
+        html: "Amy is <span class='kw'>hungry</span> after school. She goes to the <span class='kw'>kitchen</span>. Her mom makes a <span class='kw'>yummy sandwich</span> and a <span class='kw'>glass of milk</span> for her.",
+        question: "Why does Amy go to the kitchen?",
+        options: ["Because she is sleepy", "Because she is hungry", "Because she is cold", "Because she is angry"],
+        answer: 1,
+        hint: "提示：第一句提到 Amy is hungry（Amy 肚子餓了）。"
+      },
+      {
+        raw: "It is raining outside. Sam takes his yellow umbrella and wears his rain boots. He walks carefully so he does not get wet.",
+        html: "It is <span class='kw'>raining</span> outside. Sam takes his <span class='kw'>yellow umbrella</span> and wears his <span class='kw'>rain boots</span>. He walks carefully so he does not get wet.",
+        question: "What color is Sam's umbrella?",
+        options: ["Red", "Black", "Yellow", "Purple"],
+        answer: 2,
+        hint: "提示：找到 umbrella（雨傘）前面的顏色單字 yellow。"
+      },
+      {
+        raw: "On Sunday, Leo visits his grandma. They bake chocolate cookies together in the afternoon. The cookies smell very good!",
+        html: "On <span class='kw'>Sunday</span>, Leo visits his <span class='kw'>grandma</span>. They bake <span class='kw'>chocolate cookies</span> together in the afternoon. The cookies smell very good!",
+        question: "Who does Leo visit on Sunday?",
+        options: ["His teacher", "His grandma", "His doctor", "His uncle"],
+        answer: 1,
+        hint: "提示：第一句寫著 Leo visits his grandma（Leo 去拜訪他的奶奶）。"
+      },
+      {
+        raw: "Mia cannot find her pencil case. She looks under her bed and inside her schoolbag. Finally, she finds it on the desk.",
+        html: "Mia cannot find her <span class='kw'>pencil case</span>. She looks under her bed and inside her schoolbag. Finally, she finds it <span class='kw'>on the desk</span>.",
+        question: "Where does Mia find her pencil case?",
+        options: ["Under her bed", "In the kitchen", "On the desk", "In the park"],
+        answer: 2,
+        hint: "提示：看最後一句 Finally, she finds it on the desk（最後她在書桌上找到了）。"
+      },
+      {
+        raw: "Max is a helpful boy. At home, he cleans his room and waters the green plants every Saturday morning.",
+        html: "Max is a helpful boy. At home, he <span class='kw'>cleans his room</span> and <span class='kw'>waters the green plants</span> every <span class='kw'>Saturday</span> morning.",
+        question: "What does Max water every Saturday?",
+        options: ["The green plants", "His bicycle", "The brown dog", "His shoes"],
+        answer: 0,
+        hint: "提示：找到 waters 後面的受詞 the green plants（綠色植物）。"
+      },
+      {
+        raw: "Emma goes to the zoo with her dad. She sees two tall giraffes eating green leaves from a high tree.",
+        html: "Emma goes to the <span class='kw'>zoo</span> with her dad. She sees <span class='kw'>two tall giraffes</span> eating <span class='kw'>green leaves</span> from a high tree.",
+        question: "What are the giraffes eating?",
+        options: ["Sweet apples", "Chocolate cookies", "Green leaves", "Dog food"],
+        answer: 2,
+        hint: "提示：長頸鹿（giraffes）正在吃 green leaves（綠色的樹葉）。"
+      },
+      {
+        raw: "Before going to bed, Noah always brushes his teeth and washes his face. Then he reads a short story and goes to sleep at nine o'clock.",
+        html: "Before going to bed, Noah always <span class='kw'>brushes his teeth</span> and washes his face. Then he reads a short story and <span class='kw'>goes to sleep at nine o'clock</span>.",
+        question: "What time does Noah go to sleep?",
+        options: ["At seven o'clock", "At eight o'clock", "At nine o'clock", "At ten o'clock"],
+        answer: 2,
+        hint: "提示：看最後幾個字 at nine o'clock（九點整）。"
       }
-    }
+    ];
 
-    // ================= 3. 遊戲核心狀態 =================
-    let state = {
-      isPlaying: false,
-      difficulty: 'normal',
-      stage: 1,
-      score: 0,
+    // ================= 4. 遊戲狀態變數 =================
+    let game = {
+      hero: null,
+      heroHp: 100,
+      heroMaxHp: 100,
+      heroMp: 0,
+      stage: 0,
+      monsterHp: 50,
+      monsterMaxHp: 50,
       combo: 0,
-      playerHp: 100,
-      playerMaxHp: 100,
-      enemyHp: 60,
-      enemyMaxHp: 60,
-      enemyAtk: 12,
-      enemyInterval: 4500,
-      enemyTimer: 0,
-      currentWord: null,
-      lastFrameTime: 0
+      currentQ: null,
+      usedIndices: [],
+      speechRate: 0.95, // 預設稍微放慢一點點，更適合學生聆聽
+      showHighlight: true,
+      doubleNextHit: false,
+      locked: false
     };
 
-    // DOM 元素參照
-    const inputEl = document.getElementById('word-input');
-    const meaningEl = document.getElementById('word-meaning');
-    const targetEl = document.getElementById('word-target');
-    const overlayEl = document.getElementById('overlay-screen');
-
-    // ================= 4. 遊戲流程控制 =================
-    function startGame(difficulty) {
-      state = {
-        isPlaying: true,
-        difficulty: difficulty,
-        stage: 1,
-        score: 0,
-        combo: 0,
-        playerHp: 100,
-        playerMaxHp: 100,
-        enemyHp: 60,
-        enemyMaxHp: 60,
-        enemyAtk: 12,
-        enemyInterval: 4500,
-        enemyTimer: 0,
-        currentWord: null,
-        lastFrameTime: performance.now()
-      };
-
-      overlayEl.classList.add('hidden');
-      inputEl.disabled = false;
-      inputEl.value = '';
-      inputEl.focus();
-
-      setupStage(1);
-      pickNextWord();
-      updateUI();
-      requestAnimationFrame(gameLoop);
+    // ================= 5. 語音朗讀功能 (Web Speech API) =================
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = game.speechRate;
+      window.speechSynthesis.speak(utter);
     }
 
-    function setupStage(stageNum) {
-      state.stage = stageNum;
-      const template = MONSTERS[(stageNum - 1) % MONSTERS.length];
-      const loopMultiplier = Math.floor((stageNum - 1) / MONSTERS.length) * 0.4 + 1;
-
-      state.enemyMaxHp = Math.round(template.baseHp * loopMultiplier);
-      state.enemyHp = state.enemyMaxHp;
-      state.enemyAtk = Math.round(template.atk * loopMultiplier);
-      state.enemyInterval = Math.max(2200, template.interval - (stageNum - 1) * 150);
-      state.enemyTimer = 0;
-
-      document.getElementById('enemy-name').textContent = `${template.name} (Stage ${stageNum})`;
-      document.getElementById('enemy-avatar').textContent = template.avatar;
-      document.getElementById('stage-display').textContent = `STAGE ${stageNum}`;
+    function speakPassage() {
+      if (game.currentQ) speakText(game.currentQ.raw);
     }
 
-    function pickNextWord() {
-      const pool = WORD_BANK[state.difficulty];
-      let next;
+    function speakQuestion() {
+      if (game.currentQ) speakText(game.currentQ.question);
+    }
+
+    function toggleSpeechRate() {
+      const btn = document.getElementById('speed-btn');
+      if (game.speechRate === 0.95) {
+        game.speechRate = 0.65;
+        btn.textContent = "🐌 語速：慢速";
+      } else {
+        game.speechRate = 0.95;
+        btn.textContent = "🐢 語速：正常";
+      }
+    }
+
+    function toggleHighlight() {
+      game.showHighlight = !game.showHighlight;
+      document.getElementById('highlight-btn').textContent = game.showHighlight ? "💡 重點提示：開" : "💡 重點提示：關";
+      renderPassage();
+    }
+
+    // ================= 6. 遊戲核心流程 =================
+    function selectHero(heroKey) {
+      const h = HEROES[heroKey];
+      game.hero = h;
+      game.heroMaxHp = h.maxHp;
+      game.heroHp = h.maxHp;
+      game.heroMp = 0;
+      game.stage = 0;
+      game.combo = 0;
+      game.usedIndices = [];
+      game.doubleNextHit = false;
+      game.locked = false;
+
+      document.getElementById('hero-avatar').textContent = h.avatar;
+      document.getElementById('hero-name').textContent = h.name;
+      document.getElementById('skill-desc').textContent = h.skillDesc;
+      document.getElementById('use-skill-btn').textContent = `⚡ ${h.skillName}`;
+
+      document.getElementById('overlay-screen').classList.add('hidden');
+      loadMonster(0);
+      nextQuestion();
+      updateBars();
+    }
+
+    function loadMonster(stageIdx) {
+      game.stage = stageIdx;
+      const m = MONSTERS[stageIdx];
+      game.monsterMaxHp = m.maxHp;
+      game.monsterHp = m.maxHp;
+
+      document.getElementById('stage-badge').textContent = `關卡 ${stageIdx + 1} / ${MONSTERS.length}`;
+      document.getElementById('monster-avatar').textContent = m.avatar;
+      document.getElementById('monster-name').textContent = m.name;
+      document.getElementById('monster-atk-text').textContent = `攻擊力: ${m.atk}`;
+    }
+
+    function nextQuestion() {
+      game.locked = false;
+      hideFeedback();
+
+      if (game.usedIndices.length >= READING_QUESTIONS.length) {
+        game.usedIndices = [];
+      }
+      let idx;
       do {
-        next = pool[Math.floor(Math.random() * pool.length)];
-      } while (state.currentWord && next.word === state.currentWord.word);
+        idx = Math.floor(Math.random() * READING_QUESTIONS.length);
+      } while (game.usedIndices.includes(idx));
 
-      state.currentWord = next;
-      inputEl.value = '';
-      meaningEl.textContent = next.meaning;
-      renderWordHighlight('');
+      game.usedIndices.push(idx);
+      game.currentQ = READING_QUESTIONS[idx];
+
+      renderPassage();
+      document.getElementById('question-text').textContent = `❓ ${game.currentQ.question}`;
+
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+      const labels = ['A', 'B', 'C', 'D'];
+
+      game.currentQ.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = `${labels[i]}. ${opt}`;
+        btn.onclick = () => checkAnswer(i, btn);
+        grid.appendChild(btn);
+      });
     }
 
-    // 即時渲染打字正確/錯誤顏色
-    function renderWordHighlight(typed) {
-      const target = state.currentWord.word;
-      let html = '';
-      for (let i = 0; i < target.length; i++) {
-        if (i < typed.length) {
-          if (typed[i].toLowerCase() === target[i].toLowerCase()) {
-            html += `<span class="char-correct">${target[i]}</span>`;
+    function renderPassage() {
+      const el = document.getElementById('passage-text');
+      if (game.showHighlight) {
+        el.innerHTML = game.currentQ.html;
+      } else {
+        el.textContent = game.currentQ.raw;
+      }
+    }
+
+    function checkAnswer(selectedIndex, btnEl) {
+      if (game.locked) return;
+      const isCorrect = selectedIndex === game.currentQ.answer;
+
+      if (isCorrect) {
+        game.locked = true;
+        btnEl.classList.add('correct');
+        game.combo++;
+        game.heroMp = Math.min(100, game.heroMp + game.hero.mpGain);
+
+        // 計算英雄傷害：基礎攻擊 + 連擊加成
+        let dmg = game.hero.baseAtk + (game.combo - 1) * 5;
+        if (game.doubleNextHit) {
+          dmg *= 2;
+          game.doubleNextHit = false;
+        }
+
+        game.monsterHp = Math.max(0, game.monsterHp - dmg);
+        shakeElement('monster-box');
+        showDamage('monster-box', `-${dmg}`, '#4ade80');
+        showFeedback(`🎉 答對了！發動攻擊造成 ${dmg} 點傷害！`, 'rgba(74, 222, 128, 0.2)', '#4ade80');
+        updateBars();
+
+        setTimeout(() => {
+          if (game.monsterHp <= 0) {
+            handleMonsterDefeated();
           } else {
-            html += `<span class="char-wrong">${target[i]}</span>`;
+            nextQuestion();
           }
-        } else {
-          html += `<span>${target[i]}</span>`;
+        }, 1200);
+
+      } else {
+        // 答錯：扣英雄血量並給予中文引導提示，讓學生重新嘗試同一題
+        btnEl.classList.add('wrong');
+        btnEl.disabled = true;
+        game.combo = 0;
+
+        const mAtk = MONSTERS[game.stage].atk;
+        game.heroHp = Math.max(0, game.heroHp - mAtk);
+        shakeElement('hero-box');
+        showDamage('hero-box', `-${mAtk}`, '#f87171');
+        showFeedback(`💥 答錯了！怪物反擊造成 ${mAtk} 點傷害。<br>${game.currentQ.hint}`, 'rgba(248, 113, 113, 0.2)', '#fca5a5');
+        updateBars();
+
+        if (game.heroHp <= 0) {
+          game.locked = true;
+          setTimeout(() => showEndScreen(false), 1200);
         }
       }
-      targetEl.innerHTML = html;
     }
 
-    // 監聽玩家輸入
-    inputEl.addEventListener('input', (e) => {
-      if (!state.isPlaying) return;
-      const val = e.target.value.trim();
-      playSound('type');
-      renderWordHighlight(val);
+    // ================= 7. 英雄技能發動 =================
+    function activateHeroSkill() {
+      if (game.heroMp < 100 || game.locked) return;
+      game.heroMp = 0;
 
-      // 完整拼對單字 -> 發動攻擊！
-      if (val.toLowerCase() === state.currentWord.word.toLowerCase()) {
-        handlePlayerAttack();
-      }
-    });
-
-    // 按 Esc 跳過單字
-    inputEl.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && state.isPlaying) {
-        state.combo = 0;
-        updateUI();
-        pickNextWord();
-      }
-    });
-
-    function handlePlayerAttack() {
-      state.combo++;
-      // 傷害計算：基礎 15 + 單字長度加成 + Combo 連擊倍率
-      const baseDmg = 12 + state.currentWord.word.length * 2;
-      const comboBonus = 1 + (state.combo - 1) * 0.15;
-      const damage = Math.round(baseDmg * comboBonus);
-
-      state.enemyHp = Math.max(0, state.enemyHp - damage);
-      state.score += damage * 10;
-      // 攻擊時稍微延緩敵人蓄力
-      state.enemyTimer = Math.max(0, state.enemyTimer - 800);
-
-      playSound('hit');
-      triggerShake('enemy-box');
-      showFloatingText('enemy-box', `-${damage}`, '#3fb950');
-
-      // 動畫彈跳 Combo
-      const comboEl = document.getElementById('combo-display');
-      comboEl.classList.add('combo-pop');
-      setTimeout(() => comboEl.classList.remove('combo-pop'), 150);
-
-      if (state.enemyHp <= 0) {
-        // 擊敗敵人，進入下一關並回復少量生命
-        playSound('win');
-        state.playerHp = Math.min(state.playerMaxHp, state.playerHp + 20);
-        showFloatingText('player-box', '+20 HP', '#58a6ff');
-        setupStage(state.stage + 1);
+      if (game.hero.name === "聖光騎士") {
+        const heal = 40;
+        game.heroHp = Math.min(game.heroMaxHp, game.heroHp + heal);
+        showDamage('hero-box', `+${heal} HP`, '#38bdf8');
+        showFeedback(`✨ 發動【聖光治癒】，回復了 ${heal} 點生命值！`, 'rgba(56, 189, 248, 0.2)', '#38bdf8');
+      } else if (game.hero.name === "烈焰法師") {
+        const skillDmg = 50;
+        game.monsterHp = Math.max(0, game.monsterHp - skillDmg);
+        shakeElement('monster-box');
+        showDamage('monster-box', `-${skillDmg} 🔥`, '#facc15');
+        showFeedback(`🔥 發動【火球重擊】，直接造成 ${skillDmg} 點巨大傷害！`, 'rgba(250, 204, 21, 0.2)', '#facc15');
+        if (game.monsterHp <= 0) {
+          game.locked = true;
+          setTimeout(() => handleMonsterDefeated(), 1100);
+        }
+      } else if (game.hero.name === "精靈遊俠") {
+        const buttons = Array.from(document.querySelectorAll('.option-btn'));
+        let removed = 0;
+        buttons.forEach((btn, idx) => {
+          if (idx !== game.currentQ.answer && !btn.disabled && removed < 2) {
+            btn.classList.add('eliminated');
+            btn.disabled = true;
+            removed++;
+          }
+        });
+        showFeedback(`🦅 發動【鷹眼洞察】，已幫你刪去 2 個錯誤選項！`, 'rgba(56, 189, 248, 0.2)', '#38bdf8');
       }
 
-      updateUI();
-      pickNextWord();
+      updateBars();
     }
 
-    function handleEnemyAttack() {
-      state.playerHp = Math.max(0, state.playerHp - state.enemyAtk);
-      state.combo = 0; // 被擊中中斷連擊
-
-      playSound('hurt');
-      triggerShake('player-box');
-      showFloatingText('player-box', `-${state.enemyAtk}`, '#f85149');
-      updateUI();
-
-      if (state.playerHp <= 0) {
-        endGame();
+    function handleMonsterDefeated() {
+      if (game.stage + 1 < MONSTERS.length) {
+        // 過關獎勵回復 25 HP
+        game.heroHp = Math.min(game.heroMaxHp, game.heroHp + 25);
+        showDamage('hero-box', '+25 HP', '#4ade80');
+        loadMonster(game.stage + 1);
+        updateBars();
+        nextQuestion();
+      } else {
+        showEndScreen(true);
       }
     }
 
-    // 遊戲主迴圈（處理敵人蓄力攻擊條）
-    function gameLoop(now) {
-      if (!state.isPlaying) return;
-      const dt = now - state.lastFrameTime;
-      state.lastFrameTime = now;
+    // ================= 8. 畫面更新與特效 =================
+    function updateBars() {
+      document.getElementById('combo-text').textContent = game.combo;
+      document.getElementById('hero-hp-bar').style.width = `${(game.heroHp / game.heroMaxHp) * 100}%`;
+      document.getElementById('hero-hp-text').textContent = `生命 HP: ${game.heroHp} / ${game.heroMaxHp}`;
 
-      state.enemyTimer += dt;
-      const progress = Math.min(100, (state.enemyTimer / state.enemyInterval) * 100);
-      document.getElementById('enemy-attack-bar').style.width = `${progress}%`;
+      document.getElementById('hero-mp-bar').style.width = `${game.heroMp}%`;
+      document.getElementById('hero-mp-text').textContent = `能量 MP: ${game.heroMp} / 100`;
 
-      if (state.enemyTimer >= state.enemyInterval) {
-        state.enemyTimer = 0;
-        handleEnemyAttack();
-      }
+      document.getElementById('monster-hp-bar').style.width = `${(game.monsterHp / game.monsterMaxHp) * 100}%`;
+      document.getElementById('monster-hp-text').textContent = `生命 HP: ${game.monsterHp} / ${game.monsterMaxHp}`;
 
-      requestAnimationFrame(gameLoop);
+      const skillBtn = document.getElementById('use-skill-btn');
+      skillBtn.disabled = game.heroMp < 100;
     }
 
-    function updateUI() {
-      document.getElementById('score-display').textContent = state.score;
-      document.getElementById('combo-display').textContent = `COMBO x${state.combo}`;
-
-      document.getElementById('player-hp-bar').style.width = `${(state.playerHp / state.playerMaxHp) * 100}%`;
-      document.getElementById('player-hp-text').textContent = `HP: ${state.playerHp} / ${state.playerMaxHp}`;
-
-      document.getElementById('enemy-hp-bar').style.width = `${(state.enemyHp / state.enemyMaxHp) * 100}%`;
-      document.getElementById('enemy-hp-text').textContent = `HP: ${state.enemyHp} / ${state.enemyMaxHp}`;
+    function showFeedback(html, bg, color) {
+      const banner = document.getElementById('feedback-banner');
+      banner.innerHTML = html;
+      banner.style.background = bg;
+      banner.style.color = color;
+      banner.style.display = 'block';
     }
 
-    function triggerShake(elementId) {
-      const el = document.getElementById(elementId);
+    function hideFeedback() {
+      document.getElementById('feedback-banner').style.display = 'none';
+    }
+
+    function shakeElement(id) {
+      const el = document.getElementById(id);
       el.classList.remove('shake');
-      void el.offsetWidth; // 觸發重繪
+      void el.offsetWidth;
       el.classList.add('shake');
     }
 
-    function showFloatingText(containerId, text, color) {
-      const container = document.getElementById(containerId);
-      const floatEl = document.createElement('div');
-      floatEl.className = 'damage-float';
-      floatEl.textContent = text;
-      floatEl.style.color = color;
-      container.appendChild(floatEl);
-      setTimeout(() => floatEl.remove(), 800);
+    function showDamage(boxId, text, color) {
+      const box = document.getElementById(boxId);
+      const pop = document.createElement('div');
+      pop.className = 'dmg-popup';
+      pop.textContent = text;
+      pop.style.color = color;
+      box.appendChild(pop);
+      setTimeout(() => pop.remove(), 900);
     }
 
-    function endGame() {
-      state.isPlaying = false;
-      inputEl.disabled = true;
-      document.getElementById('overlay-title').textContent = '挑戰結束 💀';
-      document.getElementById('overlay-desc').innerHTML = `
-        你抵達了 <b>Stage ${state.stage}</b>，最終得分為 <b>${state.score}</b> 分！<br>
-        選擇難度再次挑戰競技場：
-      `;
-      overlayEl.classList.remove('hidden');
+    function showEndScreen(isWin) {
+      const overlay = document.getElementById('overlay-screen');
+      document.getElementById('overlay-title').textContent = isWin ? '🏆 恭喜通關！閱讀大英雄！' : '💪 再接再厲！';
+      document.getElementById('overlay-subtitle').innerHTML = isWin
+        ? '你成功擊敗了所有怪物，完成了全部英文閱讀理解挑戰！<br>想換一位英雄再挑戰一次嗎？'
+        : '沒關係，多聽幾次語音朗讀與黃色重點提示一定能過關！<br>請選擇英雄重新出發：';
+      overlay.classList.remove('hidden');
     }
   </script>
 </body>
 </html>
+      
