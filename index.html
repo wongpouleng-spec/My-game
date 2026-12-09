@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spelling Rank Arena - Good Choice 英雄串字排位賽</title>
+  <title>比卡超電擊串字排位賽 - Good Choice</title>
   <style>
     :root {
-      --bg-main: #0f172a;
-      --card-bg: #1e293b;
-      --panel-bg: #0b1120;
-      --border: #334155;
+      --bg-main: #0b132b;
+      --card-bg: #1c2541;
+      --panel-bg: #111827;
+      --border: #3a506b;
       --text-main: #f8fafc;
-      --text-sub: #94a3b8;
-      --blue: #38bdf8;
+      --text-sub: #cbd5e1;
+      --pika-yellow: #facc15;
+      --pika-cheek: #ef4444;
+      --electric-blue: #38bdf8;
       --green: #4ade80;
       --red: #f87171;
-      --gold: #facc15;
       --purple: #c084fc;
     }
 
@@ -27,7 +28,7 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #1e293b 0%, #090d16 100%);
+      background: radial-gradient(circle at top, #1e293b 0%, #060913 100%);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
@@ -43,7 +44,7 @@
       border: 2px solid var(--border);
       border-radius: 22px;
       padding: 20px;
-      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7);
       position: relative;
       overflow: hidden;
     }
@@ -56,7 +57,7 @@
       flex-wrap: wrap;
       gap: 10px;
       padding-bottom: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       border-bottom: 2px solid var(--border);
     }
 
@@ -65,12 +66,20 @@
       align-items: center;
       gap: 8px;
       background: rgba(250, 204, 21, 0.15);
-      border: 1.5px solid var(--gold);
-      color: var(--gold);
+      border: 1.5px solid var(--pika-yellow);
+      color: var(--pika-yellow);
       padding: 6px 14px;
       border-radius: 999px;
       font-weight: bold;
       font-size: 0.95rem;
+    }
+
+    .rank-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--pika-yellow);
+      box-shadow: 0 0 8px var(--pika-yellow);
     }
 
     .score-group {
@@ -87,80 +96,6 @@
       border-radius: 10px;
       font-size: 0.9rem;
       font-weight: bold;
-    }
-
-    /* 英雄對戰舞台 */
-    .arena-stage {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--panel-bg);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
-      position: relative;
-    }
-
-    .fighter-card {
-      width: 43%;
-      text-align: center;
-      position: relative;
-    }
-
-    .funny-avatar {
-      font-size: 3.5rem;
-      display: inline-block;
-      margin-bottom: 4px;
-      animation: bounceIdle 2s infinite ease-in-out;
-    }
-
-    @keyframes bounceIdle {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(3deg); }
-    }
-
-    .fighter-title {
-      font-weight: bold;
-      font-size: 0.95rem;
-      margin-bottom: 6px;
-      color: var(--blue);
-    }
-
-    .hp-track {
-      width: 100%;
-      height: 14px;
-      background: #1e293b;
-      border-radius: 7px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .hp-fill {
-      height: 100%;
-      transition: width 0.3s ease;
-    }
-
-    .hp-hero { background: linear-gradient(90deg, #22c55e, #4ade80); }
-    .hp-boss { background: linear-gradient(90deg, #ef4444, #f87171); }
-
-    .hp-num {
-      font-size: 0.8rem;
-      color: var(--text-sub);
-      margin-top: 4px;
-    }
-
-    .vs-circle {
-      background: linear-gradient(135deg, #f59e0b, #ef4444);
-      color: #fff;
-      font-weight: 900;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 1rem;
     }
 
     /* 排位進度條 */
@@ -182,724 +117,70 @@
     }
     .rank-fill {
       height: 100%;
-      background: linear-gradient(90deg, #38bdf8, #c084fc, #facc15);
+      background: linear-gradient(90deg, #facc15, #f59e0b, #38bdf8);
       transition: width 0.4s ease;
     }
 
-    /* 串字挑戰區 */
-    .spelling-card {
-      background: var(--panel-bg);
+    /* 比卡超對戰舞台 */
+    .arena-stage {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(180deg, #0f172a 0%, #172554 100%);
       border: 2px solid var(--border);
       border-radius: 16px;
       padding: 16px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .fighter-card {
+      width: 43%;
       text-align: center;
+      position: relative;
     }
 
-    .category-tag {
-      display: inline-block;
-      background: rgba(192, 132, 252, 0.15);
-      color: var(--purple);
-      border: 1px solid var(--purple);
-      padding: 3px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: bold;
-      margin-bottom: 10px;
-    }
-
-    .word-visual-box {
+    .svg-avatar-wrap {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 6px;
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
+      animation: pikaFloat 2.2s infinite ease-in-out;
     }
 
-    .word-emoji {
-      font-size: 3rem;
-      background: rgba(255, 255, 255, 0.05);
-      padding: 8px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
+    .super-aura {
+      filter: drop-shadow(0 0 12px #facc15) drop-shadow(0 0 22px #38bdf8);
     }
 
-    .word-meaning {
-      font-size: 1.35rem;
-      font-weight: bold;
-      color: var(--gold);
+    @keyframes pikaFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
     }
 
-    .word-eng-hint {
-      font-size: 0.9rem;
-      color: var(--text-sub);
-      margin-top: 2px;
-    }
-
-    .audio-controls {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .btn-voice {
-      background: #2563eb;
-      color: #fff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-weight: bold;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    .btn-voice:hover { background: #1d4ed8; }
-    .btn-slow { background: #0d9488; }
-    .btn-hint { background: #7c3aed; }
-
-    /* 串字格子顯示（支援空格分隔多字片語） */
-    .letter-slots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-      min-height: 46px;
-    }
-
-    .slot {
-      width: 34px;
-      height: 44px;
-      border-bottom: 3px solid var(--blue);
-      background: rgba(255, 255, 255, 0.04);
-      border-radius: 6px 6px 0 0;
-      font-size: 1.45rem;
-      font-weight: bold;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: #fff;
-      text-transform: lowercase;
-    }
-
-    .slot.space-slot {
-      width: 18px;
-      border-bottom: none;
-      background: transparent;
-    }
-
-    .slot.hint-char { color: rgba(250, 204, 21, 0.55); }
-    .slot.correct-char {
-      color: var(--green);
-      border-bottom-color: var(--green);
-      background: rgba(74, 222, 128, 0.12);
-    }
-    .slot.wrong-char {
-      color: var(--red);
-      border-bottom-color: var(--red);
-      background: rgba(248, 113, 113, 0.15);
-    }
-
-    .input-row {
-      display: flex;
-      gap: 10px;
-      max-width: 500px;
-      margin: 0 auto;
-    }
-
-    #spell-input {
-      flex: 1;
-      padding: 12px 14px;
-      font-size: 1.2rem;
-      text-align: center;
-      background: #1e293b;
-      border: 2px solid var(--blue);
-      border-radius: 12px;
-      color: #fff;
-      outline: none;
-      letter-spacing: 1.5px;
-    }
-
-    .btn-attack {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #fff;
-      border: none;
-      padding: 12px 18px;
-      border-radius: 12px;
+    .fighter-title {
       font-weight: bold;
       font-size: 1rem;
-      cursor: pointer;
+      margin-bottom: 6px;
+      color: var(--pika-yellow);
     }
 
-    .feedback-msg {
-      margin-top: 10px;
-      font-weight: bold;
-      font-size: 0.95rem;
-      min-height: 24px;
-    }
-
-    .float-dmg {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 1.45rem;
-      font-weight: 900;
-      pointer-events: none;
-      animation: floatUp 0.9s ease-out forwards;
-    }
-
-    @keyframes floatUp {
-      0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -40px) scale(1.25); }
-    }
-
-    .shake { animation: shakeAnim 0.35s; }
-    @keyframes shakeAnim {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      50% { transform: translateX(8px); }
-      75% { transform: translateX(-6px); }
-    }
-
-    /* 開始與分類篩選遮罩 */
-    .overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(11, 17, 32, 0.98);
-      border-radius: 20px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      z-index: 30;
-      overflow-y: auto;
-    }
-
-    .overlay.hidden { display: none; }
-    .overlay h1 { font-size: 1.8rem; color: var(--gold); margin-bottom: 6px; }
-    .overlay p { color: var(--text-sub); font-size: 0.92rem; margin-bottom: 14px; }
-
-    .category-select-box {
-      background: var(--card-bg);
-      border: 1.5px solid var(--blue);
-      border-radius: 14px;
-      padding: 12px;
+    .hp-track {
       width: 100%;
-      max-width: 560px;
-      margin-bottom: 16px;
-    }
-
-    .cat-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-top: 8px;
-    }
-
-    .cat-btn {
-      background: var(--panel-bg);
-      color: var(--text-main);
+      height: 14px;
+      background: #1e293b;
+      border-radius: 7px;
+      overflow: hidden;
       border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: bold;
     }
 
-    .cat-btn.active {
-      background: var(--blue);
-      color: #0f172a;
-      border-color: var(--blue);
+    .hp-fill {
+      height: 100%;
+      transition: width 0.3s ease;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      width: 100%;
-      max-width: 560px;
-    }
+    .hp-hero { background: linear-gradient(90deg, #eab308, #facc15); }
+    .hp-boss { background: linear-gradient(90deg, #dc2626, #f87171); }
 
-    .hero-option {
-      background: var(--card-bg);
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 8px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .hero-option:hover {
-      border-color: var(--gold);
-      transform: translateY(-3px);
-    }
-
-    .hero-option .emoji { font-size: 2.4rem; margin-bottom: 4px; }
-    .hero-option .name { font-weight: bold; color: var(--blue); font-size: 0.95rem; }
-    .hero-option .perk { font-size: 0.78rem; color: var(--text-sub); margin-top: 4px; }
-  </style>
-</head>
-<body>
-
-  <div class="app-container">
-    <div class="top-hud">
-      <div class="rank-pill" id="rank-badge">🥉 青銅學徒 (0 RP)</div>
-      <div class="score-group">
-        <div class="stat-badge" style="color: var(--green);">總分: <span id="score-val">0</span></div>
-        <div class="stat-badge" style="color: var(--gold);">連勝: <span id="streak-val">0</span> 🔥</div>
-        <button class="stat-badge" style="cursor:pointer; color:var(--blue);" onclick="openMenu()">📚 切換單元分類</button>
-      </div>
-    </div>
-
-    <div class="rank-progress-wrap">
-      <div class="rank-progress-label">
-        <span id="current-tier-name">目前段位：青銅學徒</span>
-        <span id="next-tier-info">距離下一段位還需 100 RP</span>
-      </div>
-      <div class="rank-track">
-        <div class="rank-fill" id="rank-fill-bar" style="width: 0%;"></div>
-      </div>
-    </div>
-
-    <div class="arena-stage">
-      <div class="fighter-card" id="hero-card">
-        <div class="funny-avatar" id="hero-emoji">🦸‍♂️</div>
-        <div class="fighter-title" id="hero-name">拼字超人</div>
-        <div class="hp-track"><div class="hp-fill hp-hero" id="hero-hp-bar" style="width: 100%;"></div></div>
-        <div class="hp-num" id="hero-hp-text">HP: 100 / 100</div>
-      </div>
-
-      <div class="vs-circle">VS</div>
-
-      <div class="fighter-card" id="boss-card">
-        <div class="funny-avatar" id="boss-emoji">🤪</div>
-        <div class="fighter-title" id="boss-name">迷糊鬼臉怪</div>
-        <div class="hp-track"><div class="hp-fill hp-boss" id="boss-hp-bar" style="width: 100%;"></div></div>
-        <div class="hp-num" id="boss-hp-text">HP: 60 / 60</div>
-      </div>
-    </div>
-
-    <div class="spelling-card">
-      <div class="category-tag" id="word-category">Good Choice - People</div>
-      <div class="word-visual-box">
-        <div class="word-emoji" id="word-emoji">🏭</div>
-        <div>
-          <div class="word-meaning" id="word-meaning">製造商 / 廠商</div>
-          <div class="word-eng-hint" id="word-eng-def"></div>
-        </div>
-      </div>
-
-      <div class="audio-controls">
-        <button class="btn-voice" onclick="speakWord(0.95)">🔊 朗讀生詞</button>
-        <button class="btn-voice btn-slow" onclick="speakWord(0.6)">🐌 慢速拼讀</button>
-        <button class="btn-voice btn-hint" onclick="useLetterHint()">💡 提示一個字母 (-10分)</button>
-      </div>
-
-      <div class="letter-slots" id="letter-slots"></div>
-
-      <div class="input-row">
-        <input type="text" id="spell-input" placeholder="輸入英文字母（有空格請按空白鍵）..." autocomplete="off" spellcheck="false" />
-        <button class="btn-attack" onclick="submitSpelling()">⚔️ 攻擊</button>
-      </div>
-
-      <div class="feedback-msg" id="feedback-msg"></div>
-    </div>
-
-    <!-- 開始與分類選擇畫面 -->
-    <div class="overlay" id="start-overlay">
-      <h1>⚔️ Good Choice 英雄串字排位賽</h1>
-      <p>已匯入「Good Choice」全部 34 個課堂生詞！請選擇要練習的分類與出戰英雄：</p>
-
-      <div class="category-select-box">
-        <div style="font-size: 0.9rem; font-weight: bold; color: var(--blue);">📂 選擇練習範圍：</div>
-        <div class="cat-btns" id="cat-buttons">
-          <button class="cat-btn active" onclick="selectCategory('ALL', this)">🌟 全部生詞 (34詞)</button>
-          <button class="cat-btn" onclick="selectCategory('People', this)">👤 人物 (People)</button>
-          <button class="cat-btn" onclick="selectCategory('Advertisements', this)">📺 廣告 (Ads)</button>
-          <button class="cat-btn" onclick="selectCategory('Verbs', this)">🏃 動詞 (Verbs)</button>
-          <button class="cat-btn" onclick="selectCategory('Products', this)">🛍️ 商品 (Products)</button>
-          <button class="cat-btn" onclick="selectCategory('Adjectives', this)">✨ 形容詞 (Adj.)</button>
-          <button class="cat-btn" onclick="selectCategory('Words & Meanings', this)">📖 字義 (Meanings)</button>
-        </div>
-      </div>
-
-      <div style="font-weight: bold; margin-bottom: 10px; color: var(--gold);">👇 點擊英雄開始排位對戰：</div>
-      <div class="hero-grid">
-        <div class="hero-option" onclick="startGame('super')">
-          <div class="emoji">🦸‍♂️</div>
-          <div class="name">拼字超人</div>
-          <div class="perk">均衡型：答對傷害高，連勝加分多</div>
-        </div>
-        <div class="hero-option" onclick="startGame('dino')">
-          <div class="emoji">🦖</div>
-          <div class="name">暴龍戰士</div>
-          <div class="perk">坦克型：生命值 140，容錯率最高</div>
-        </div>
-        <div class="hero-option" onclick="startGame('wizard')">
-          <div class="emoji">🧙‍♀️</div>
-          <div class="name">星光女巫</div>
-          <div class="perk">智慧型：每題免費提示第 1 個字母</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // ================= 1. 根據你上傳的兩張講義整理之「Good Choice」完整生詞庫 =================
-    const GOOD_CHOICE_WORDS = [
-      // Page 1 - A. People (nouns)
-      { word: "manufacturers", meaning: "製造商 / 工廠生產者", def: "People (nouns)", emoji: "🏭", cat: "People" },
-      { word: "salesperson", meaning: "售貨員 / 店員", def: "People (nouns)", emoji: "🧑‍💼", cat: "People" },
-      { word: "consumer", meaning: "消費者", def: "People (nouns)", emoji: "🛍️", cat: "People" },
-      { word: "customer", meaning: "顧客", def: "People (nouns)", emoji: "🙋‍♀️", cat: "People" },
-      { word: "film producer", meaning: "電影製片人", def: "People (nouns)", emoji: "🎬", cat: "People" },
-      { word: "detective", meaning: "偵探", def: "People (nouns)", emoji: "🕵️‍♂️", cat: "People" },
-
-      // Page 1 - B. Advertisements
-      { word: "on the television", meaning: "在電視上", def: "Advertisements", emoji: "📺", cat: "Advertisements" },
-      { word: "in the magazines", meaning: "在雜誌裡", def: "Advertisements", emoji: "📖", cat: "Advertisements" },
-      { word: "in the streets", meaning: "在街道上", def: "Advertisements", emoji: "🏙️", cat: "Advertisements" },
-      { word: "on the websites", meaning: "在網站上", def: "Advertisements", emoji: "💻", cat: "Advertisements" },
-
-      // Page 1 - C. Verbs
-      { word: "twist", meaning: "扭轉 / 纏繞", def: "Verbs", emoji: "🪢", cat: "Verbs" },
-      { word: "dip", meaning: "蘸 / 沾醬", def: "Verbs", emoji: "🧀", cat: "Verbs" },
-      { word: "compare", meaning: "比較", def: "Verbs", emoji: "⚖️", cat: "Verbs" },
-      { word: "tear", meaning: "撕開 / 撕破", def: "Verbs", emoji: "📄", cat: "Verbs" },
-      { word: "fix", meaning: "修理", def: "Verbs", emoji: "🔧", cat: "Verbs" },
-      { word: "check", meaning: "檢查 / 確認", def: "Verbs", emoji: "✅", cat: "Verbs" },
-
-      // Page 2 - A. Products (nouns)
-      { word: "products", meaning: "產品 / 商品", def: "Products (nouns)", emoji: "📦", cat: "Products" },
-      { word: "sports", meaning: "運動用品", def: "Products - sports", emoji: "🏀", cat: "Products" },
-      { word: "sneakers", meaning: "運動鞋 / 波鞋", def: "Products - sports", emoji: "👟", cat: "Products" },
-      { word: "backpack", meaning: "背包 / 書包", def: "Products - sports", emoji: "🎒", cat: "Products" },
-      { word: "household goods", meaning: "家居用品", def: "Products - household", emoji: "🧹", cat: "Products" },
-      { word: "bleach", meaning: "漂白水", def: "Products - household", emoji: "🧴", cat: "Products" },
-      { word: "shampoo", meaning: "洗髮水", def: "Products - household", emoji: "🧼", cat: "Products" },
-      { word: "electric appliances", meaning: "家庭電器", def: "Products - electric", emoji: "🔌", cat: "Products" },
-      { word: "fridge", meaning: "雪櫃 / 冰箱", def: "Products - electric", emoji: "🧊", cat: "Products" },
-      { word: "washing machine", meaning: "洗衣機", def: "Products - electric", emoji: "🧺", cat: "Products" },
-      { word: "health and beauty", meaning: "健康與美容用品", def: "Products - beauty", emoji: "💄", cat: "Products" },
-      { word: "sunblock", meaning: "防曬霜", def: "Products - beauty", emoji: "☀️", cat: "Products" },
-      { word: "mask", meaning: "口罩 / 面膜", def: "Products - beauty", emoji: "😷", cat: "Products" },
-
-      // Page 2 - B. Adjectives
-      { word: "waterproof", meaning: "防水的", def: "Adjectives", emoji: "📱", cat: "Adjectives" },
-      { word: "healthy", meaning: "健康的", def: "Adjectives", emoji: "🥗", cat: "Adjectives" },
-      { word: "smart", meaning: "聰明的", def: "Adjectives", emoji: "🤓", cat: "Adjectives" },
-      { word: "wonderful", meaning: "極好的 / 精彩的", def: "Adjectives", emoji: "🤩", cat: "Adjectives" },
-
-      // Page 2 - C. Words & Meanings
-      { word: "vacations", meaning: "假期", def: "Meaning: holidays", emoji: "🏖️", cat: "Words & Meanings" },
-      { word: "decision", meaning: "決定", def: "Meaning: a choice", emoji: "🤔", cat: "Words & Meanings" },
-      { word: "quality", meaning: "品質 / 質素", def: "Meaning: how good or bad something is", emoji: "🏅", cat: "Words & Meanings" },
-      { word: "factory", meaning: "工廠", def: "Meaning: building where goods are made", emoji: "🏭", cat: "Words & Meanings" },
-      { word: "pressure", meaning: "壓力 / 推力", def: "Meaning: to push or force", emoji: "🗜️", cat: "Words & Meanings" },
-      { word: "design", meaning: "設計", def: "Meaning: to make or draw plans", emoji: "✏️", cat: "Words & Meanings" },
-      { word: "cost", meaning: "花費 / 價錢", def: "Meaning: require payment", emoji: "💰", cat: "Words & Meanings" },
-      { word: "safe", meaning: "安全的", def: "Meaning: not in danger", emoji: "🛡️", cat: "Words & Meanings" },
-      { word: "visual", meaning: "視覺的", def: "Meaning: having to do with seeing", emoji: "👀", cat: "Words & Meanings" },
-      { word: "probably", meaning: "大概 / 可能", def: "Meaning: maybe", emoji: "🤷‍♂️", cat: "Words & Meanings" }
-    ];
-
-    const RANKS = [
-      { name: "青銅學徒", icon: "🥉", minRp: 0 },
-      { name: "白銀騎士", icon: "🥈", minRp: 100 },
-      { name: "黃金勇者", icon: "🥇", minRp: 250 },
-      { name: "白金大師", icon: "💎", minRp: 450 },
-      { name: "傳說串字王者", icon: "👑", minRp: 700 }
-    ];
-
-    const BOSSES = [
-      { name: "迷糊鬼臉怪", emoji: "🤪", hp: 55 },
-      { name: "愛吃字母怪", emoji: "👾", hp: 75 },
-      { name: "瞌睡大章魚", emoji: "🐙", hp: 95 },
-      { name: "噴火小恐龍", emoji: "🐲", hp: 115 },
-      { name: "外星拼字王", emoji: "👽", hp: 145 }
-    ];
-
-    let selectedCat = 'ALL';
-    let activePool = [...GOOD_CHOICE_WORDS];
-
-    let state = {
-      heroType: 'super',
-      heroHp: 100,
-      heroMaxHp: 100,
-      bossIdx: 0,
-      bossHp: 55,
-      bossMaxHp: 55,
-      score: 0,
-      rp: 0,
-      streak: 0,
-      currentItem: null,
-      revealedIndices: [],
-      usedWords: []
-    };
-
-    function selectCategory(cat, btnEl) {
-      selectedCat = cat;
-      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-      btnEl.classList.add('active');
-      if (cat === 'ALL') {
-        activePool = [...GOOD_CHOICE_WORDS];
-      } else {
-        activePool = GOOD_CHOICE_WORDS.filter(item => item.cat === cat);
-      }
-    }
-
-    function openMenu() {
-      document.getElementById('start-overlay').classList.remove('hidden');
-    }
-
-    function speakWord(rate = 0.95) {
-      if (!state.currentItem || !('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(state.currentItem.word);
-      utter.lang = 'en-US';
-      utter.rate = rate;
-      window.speechSynthesis.speak(utter);
-      document.getElementById('spell-input').focus();
-    }
-
-    function startGame(heroType) {
-      state.heroType = heroType;
-      state.score = 0;
-      state.rp = 0;
-      state.streak = 0;
-      state.bossIdx = 0;
-      state.usedWords = [];
-
-      if (heroType === 'super') {
-        state.heroMaxHp = 100;
-        document.getElementById('hero-emoji').textContent = "🦸‍♂️";
-        document.getElementById('hero-name').textContent = "拼字超人";
-      } else if (heroType === 'dino') {
-        state.heroMaxHp = 140;
-        document.getElementById('hero-emoji').textContent = "🦖";
-        document.getElementById('hero-name').textContent = "暴龍戰士";
-      } else {
-        state.heroMaxHp = 100;
-        document.getElementById('hero-emoji').textContent = "🧙‍♀️";
-        document.getElementById('hero-name').textContent = "星光女巫";
-      }
-      state.heroHp = state.heroMaxHp;
-
-      document.getElementById('start-overlay').classList.add('hidden');
-      loadBoss(0);
-      nextWord();
-      updateHUD();
-    }
-
-    function loadBoss(idx) {
-      const b = BOSSES[idx % BOSSES.length];
-      const scale = 1 + Math.floor(idx / BOSSES.length) * 0.3;
-      state.bossMaxHp = Math.round(b.hp * scale);
-      state.bossHp = state.bossMaxHp;
-      document.getElementById('boss-emoji').textContent = b.emoji;
-      document.getElementById('boss-name').textContent = `${b.name} Lv.${idx + 1}`;
-    }
-
-    function nextWord() {
-      if (state.usedWords.length >= activePool.length) {
-        state.usedWords = [];
-      }
-      let candidate;
-      do {
-        candidate = activePool[Math.floor(Math.random() * activePool.length)];
-      } while (state.usedWords.includes(candidate.word) && activePool.length > 1);
-
-      state.usedWords.push(candidate.word);
-      state.currentItem = candidate;
-      state.revealedIndices = [];
-
-      if (state.heroType === 'wizard') {
-        state.revealedIndices.push(0);
-      }
-
-      document.getElementById('word-category').textContent = `Good Choice - ${candidate.cat}`;
-      document.getElementById('word-emoji').textContent = candidate.emoji;
-      document.getElementById('word-meaning').textContent = candidate.meaning;
-      document.getElementById('word-eng-def').textContent = candidate.def;
-      document.getElementById('feedback-msg').textContent = '';
-
-      const input = document.getElementById('spell-input');
-      input.value = '';
-      input.focus();
-
-      renderSlots('');
-      setTimeout(() => speakWord(0.95), 250);
-    }
-
-    function renderSlots(typed) {
-      const container = document.getElementById('letter-slots');
-      container.innerHTML = '';
-      const target = state.currentItem.word;
-
-      for (let i = 0; i < target.length; i++) {
-        const div = document.createElement('div');
-        if (target[i] === ' ') {
-          div.className = 'slot space-slot';
-          div.textContent = ' ';
-          container.appendChild(div);
-          continue;
-        }
-
-        div.className = 'slot';
-        if (i < typed.length) {
-          div.textContent = typed[i];
-          if (typed[i].toLowerCase() === target[i].toLowerCase()) {
-            div.classList.add('correct-char');
-          } else {
-            div.classList.add('wrong-char');
-          }
-        } else if (state.revealedIndices.includes(i)) {
-          div.textContent = target[i];
-          div.classList.add('hint-char');
-        } else {
-          div.textContent = '';
-        }
-        container.appendChild(div);
-      }
-    }
-
-    document.getElementById('spell-input').addEventListener('input', (e) => {
-      // 保留英文字母與空格（支援片語如 film producer）
-      const val = e.target.value.replace(/[^a-zA-Z ]/g, '');
-      e.target.value = val;
-      renderSlots(val);
-
-      if (val.toLowerCase() === state.currentItem.word.toLowerCase()) {
-        setTimeout(submitSpelling, 180);
-      }
-    });
-
-    document.getElementById('spell-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') submitSpelling();
-    });
-
-    function useLetterHint() {
-      const target = state.currentItem.word;
-      for (let i = 0; i < target.length; i++) {
-        if (target[i] !== ' ' && !state.revealedIndices.includes(i)) {
-          state.revealedIndices.push(i);
-          state.score = Math.max(0, state.score - 10);
-          renderSlots(document.getElementById('spell-input').value);
-          updateHUD();
-          break;
-        }
-      }
-      document.getElementById('spell-input').focus();
-    }
-
-    function submitSpelling() {
-      const inputEl = document.getElementById('spell-input');
-      const typed = inputEl.value.trim().toLowerCase().replace(/\s+/g, ' ');
-      const target = state.currentItem.word.toLowerCase();
-      if (!typed) return;
-
-      if (typed === target) {
-        state.streak++;
-        const baseDmg = 20 + target.length * 2;
-        const streakBonus = state.streak * 4;
-        const totalDmg = state.heroType === 'super' ? baseDmg + streakBonus + 5 : baseDmg + streakBonus;
-
-        const gainedScore = 100 + state.streak * 20;
-        const gainedRp = 25 + Math.min(25, state.streak * 5);
-
-        state.score += gainedScore;
-        state.rp += gainedRp;
-        state.bossHp = Math.max(0, state.bossHp - totalDmg);
-
-        shake('boss-card');
-        showFloating('boss-card', `-${totalDmg} 💥`, '#4ade80');
-        showFloating('hero-card', `+${gainedRp} RP`, '#facc15');
-        document.getElementById('feedback-msg').innerHTML = `<span style="color:var(--green);">🎉 太棒了！拼出 "${target}"，造成 ${totalDmg} 傷害 (+${gainedScore}分)！</span>`;
-
-        updateHUD();
-
-        if (state.bossHp <= 0) {
-          state.bossIdx++;
-          state.heroHp = Math.min(state.heroMaxHp, state.heroHp + 20);
-          showFloating('hero-card', '+20 HP ❤️', '#38bdf8');
-          loadBoss(state.bossIdx);
-          updateHUD();
-        }
-
-        setTimeout(nextWord, 950);
-      } else {
-        state.streak = 0;
-        const bossDmg = 15;
-        state.heroHp = Math.max(0, state.heroHp - bossDmg);
-
-        shake('hero-card');
-        showFloating('hero-card', `-${bossDmg} 💔`, '#f87171');
-        document.getElementById('feedback-msg').innerHTML = `<span style="color:var(--red);">❌ 差一點點！再聽一次發音試試看（紅字代表拼錯的位置）</span>`;
-        speakWord(0.75);
-        updateHUD();
-
-        if (state.heroHp <= 0) {
-          alert(`戰鬥結束！你的最終段位積分：${state.rp} RP，總分：${state.score} 分！點擊確定重新挑戰！`);
-          startGame(state.heroType);
-        }
-      }
-    }
-
-    function updateHUD() {
-      document.getElementById('score-val').textContent = state.score;
-      document.getElementById('streak-val').textContent = state.streak;
-
-      document.getElementById('hero-hp-bar').style.width = `${(state.heroHp / state.heroMaxHp) * 100}%`;
-      document.getElementById('hero-hp-text').textContent = `HP: ${state.heroHp} / ${state.heroMaxHp}`;
-
-      document.getElementById('boss-hp-bar').style.width = `${(state.bossHp / state.bossMaxHp) * 100}%`;
-      document.getElementById('boss-hp-text').textContent = `HP: ${state.bossHp} / ${state.bossMaxHp}`;
-
-      let currentRank = RANKS[0];
-      let nextRank = RANKS[1];
-      for (let i = 0; i < RANKS.length; i++) {
-        if (state.rp >= RANKS[i].minRp) {
-          currentRank = RANKS[i];
-          nextRank = RANKS[i + 1] || null;
-        }
-      }
-
-      document.getElementById('rank-badge').textContent = `${currentRank.icon} ${currentRank.name} (${state.rp} RP)`;
-      document.getElementById('current-tier-name').textContent = `目前段位：${currentRank.icon} ${currentRank.name}`;
-
-      if (nextRank) {
-        const needed = nextRank.minRp - state.rp;
-        const pct = ((state.rp - currentRank.minRp) / (nextRank.minRp - currentRank.minRp)) * 100;
-        document.getElementById('next-tier-info').textContent = `距離【${nextRank.name}】還需 ${needed} RP`;
-        document.getElementById('rank-fill-bar').style.width = `${Math.min(100, Math.max(0, pct))}%`;
-      } else {
-        document.getElementById('next-tier-info').textContent = `已達最高傳說段位！`;
-        document.getElementById('rank-fill-bar').style.width = `100%`;
-      }
-    }
-
-    function shake(id) {
-      const el = document.getElementById(id);
-      el.classList.remove('shake');
-      void el.offsetWidth;
-      el.classList.add('shake');
-    }
-
-    function showFloating(cardId, text, color) {
-      const card = document.getElementById(cardId);
-      const pop = document.createElement('div');
-      pop.className = 'float-dmg';
-      pop.textContent = text;
-      pop.style.color = color;
-      card.appendChild(pop);
-      setTimeout(() => pop.remove(), 900);
-    }
-  </script>
-</body>
-</html>
+    .hp-num
