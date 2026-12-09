@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spelling Rank Arena 英雄串字排位賽</title>
+  <title>Spelling Rank Arena - Good Choice 英雄串字排位賽</title>
   <style>
     :root {
       --bg-main: #0f172a;
@@ -38,7 +38,7 @@
 
     .app-container {
       width: 100%;
-      max-width: 780px;
+      max-width: 820px;
       background: var(--card-bg);
       border: 2px solid var(--border);
       border-radius: 22px;
@@ -75,7 +75,7 @@
 
     .score-group {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
       flex-wrap: wrap;
     }
@@ -97,8 +97,8 @@
       background: var(--panel-bg);
       border: 1.5px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
       position: relative;
     }
 
@@ -109,11 +109,10 @@
     }
 
     .funny-avatar {
-      font-size: 3.8rem;
+      font-size: 3.5rem;
       display: inline-block;
       margin-bottom: 4px;
       animation: bounceIdle 2s infinite ease-in-out;
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
     }
 
     @keyframes bounceIdle {
@@ -162,14 +161,10 @@
       justify-content: center;
       align-items: center;
       font-size: 1rem;
-      box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
     }
 
     /* 排位進度條 */
-    .rank-progress-wrap {
-      margin-bottom: 16px;
-    }
-
+    .rank-progress-wrap { margin-bottom: 14px; }
     .rank-progress-label {
       display: flex;
       justify-content: space-between;
@@ -177,7 +172,6 @@
       color: var(--text-sub);
       margin-bottom: 5px;
     }
-
     .rank-track {
       width: 100%;
       height: 10px;
@@ -186,7 +180,6 @@
       overflow: hidden;
       border: 1px solid var(--border);
     }
-
     .rank-fill {
       height: 100%;
       background: linear-gradient(90deg, #38bdf8, #c084fc, #facc15);
@@ -198,9 +191,20 @@
       background: var(--panel-bg);
       border: 2px solid var(--border);
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px;
       text-align: center;
-      margin-bottom: 14px;
+    }
+
+    .category-tag {
+      display: inline-block;
+      background: rgba(192, 132, 252, 0.15);
+      color: var(--purple);
+      border: 1px solid var(--purple);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-bottom: 10px;
     }
 
     .word-visual-box {
@@ -213,7 +217,7 @@
     }
 
     .word-emoji {
-      font-size: 3.2rem;
+      font-size: 3rem;
       background: rgba(255, 255, 255, 0.05);
       padding: 8px 14px;
       border-radius: 14px;
@@ -221,15 +225,21 @@
     }
 
     .word-meaning {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: bold;
       color: var(--gold);
+    }
+
+    .word-eng-hint {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      margin-top: 2px;
     }
 
     .audio-controls {
       display: flex;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
@@ -238,40 +248,33 @@
       background: #2563eb;
       color: #fff;
       border: none;
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: 999px;
       font-weight: bold;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: 0.15s;
     }
-
-    .btn-voice:hover { background: #1d4ed8; transform: scale(1.03); }
+    .btn-voice:hover { background: #1d4ed8; }
     .btn-slow { background: #0d9488; }
-    .btn-slow:hover { background: #0f766e; }
     .btn-hint { background: #7c3aed; }
-    .btn-hint:hover { background: #6d28d9; }
 
-    /* 串字格子顯示 */
+    /* 串字格子顯示（支援空格分隔多字片語） */
     .letter-slots {
       display: flex;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       margin-bottom: 14px;
-      min-height: 52px;
+      min-height: 46px;
     }
 
     .slot {
-      width: 40px;
-      height: 48px;
+      width: 34px;
+      height: 44px;
       border-bottom: 3px solid var(--blue);
       background: rgba(255, 255, 255, 0.04);
-      border-radius: 8px 8px 0 0;
-      font-size: 1.6rem;
+      border-radius: 6px 6px 0 0;
+      font-size: 1.45rem;
       font-weight: bold;
       display: flex;
       justify-content: center;
@@ -280,71 +283,68 @@
       text-transform: lowercase;
     }
 
-    .slot.hint-char {
-      color: rgba(250, 204, 21, 0.55);
+    .slot.space-slot {
+      width: 18px;
+      border-bottom: none;
+      background: transparent;
     }
 
+    .slot.hint-char { color: rgba(250, 204, 21, 0.55); }
     .slot.correct-char {
       color: var(--green);
       border-bottom-color: var(--green);
       background: rgba(74, 222, 128, 0.12);
     }
-
     .slot.wrong-char {
       color: var(--red);
       border-bottom-color: var(--red);
       background: rgba(248, 113, 113, 0.15);
     }
 
-    /* 輸入框與送出 */
     .input-row {
       display: flex;
       gap: 10px;
-      max-width: 480px;
+      max-width: 500px;
       margin: 0 auto;
     }
 
     #spell-input {
       flex: 1;
-      padding: 12px 16px;
-      font-size: 1.3rem;
+      padding: 12px 14px;
+      font-size: 1.2rem;
       text-align: center;
       background: #1e293b;
       border: 2px solid var(--blue);
       border-radius: 12px;
       color: #fff;
       outline: none;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
     }
 
     .btn-attack {
       background: linear-gradient(135deg, #22c55e, #16a34a);
       color: #fff;
       border: none;
-      padding: 12px 20px;
+      padding: 12px 18px;
       border-radius: 12px;
       font-weight: bold;
-      font-size: 1.05rem;
+      font-size: 1rem;
       cursor: pointer;
     }
 
-    .btn-attack:hover { opacity: 0.92; }
-
-    /* 回饋訊息 */
     .feedback-msg {
       margin-top: 10px;
       font-weight: bold;
-      font-size: 1rem;
+      font-size: 0.95rem;
       min-height: 24px;
     }
 
-    /* 飄字與震動 */
     .float-dmg {
       position: absolute;
       top: 0;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 900;
       pointer-events: none;
       animation: floatUp 0.9s ease-out forwards;
@@ -352,7 +352,7 @@
 
     @keyframes floatUp {
       0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -42px) scale(1.25); }
+      100% { opacity: 0; transform: translate(-50%, -40px) scale(1.25); }
     }
 
     .shake { animation: shakeAnim 0.35s; }
@@ -363,13 +363,13 @@
       75% { transform: translateX(-6px); }
     }
 
-    /* 開始與匯入生詞遮罩 */
+    /* 開始與分類篩選遮罩 */
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(11, 17, 32, 0.97);
+      background: rgba(11, 17, 32, 0.98);
       border-radius: 20px;
-      padding: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -380,51 +380,42 @@
     }
 
     .overlay.hidden { display: none; }
+    .overlay h1 { font-size: 1.8rem; color: var(--gold); margin-bottom: 6px; }
+    .overlay p { color: var(--text-sub); font-size: 0.92rem; margin-bottom: 14px; }
 
-    .overlay h1 {
-      font-size: 1.9rem;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-
-    .overlay p {
-      color: var(--text-sub);
-      font-size: 0.95rem;
-      margin-bottom: 16px;
-      max-width: 540px;
-    }
-
-    .upload-box {
+    .category-select-box {
       background: var(--card-bg);
-      border: 2px dashed var(--blue);
+      border: 1.5px solid var(--blue);
       border-radius: 14px;
-      padding: 16px;
+      padding: 12px;
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       margin-bottom: 16px;
     }
 
-    .upload-box label {
-      display: inline-block;
-      background: var(--blue);
-      color: #0f172a;
-      font-weight: bold;
-      padding: 8px 16px;
+    .cat-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .cat-btn {
+      background: var(--panel-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
       border-radius: 8px;
       cursor: pointer;
-      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: bold;
     }
 
-    #custom-words-text {
-      width: 100%;
-      height: 85px;
-      background: var(--panel-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: #fff;
-      padding: 8px;
-      font-size: 0.9rem;
-      margin-top: 6px;
+    .cat-btn.active {
+      background: var(--blue);
+      color: #0f172a;
+      border-color: var(--blue);
     }
 
     .hero-grid {
@@ -432,7 +423,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
     }
 
     .hero-option {
@@ -449,7 +440,7 @@
       transform: translateY(-3px);
     }
 
-    .hero-option .emoji { font-size: 2.5rem; margin-bottom: 4px; }
+    .hero-option .emoji { font-size: 2.4rem; margin-bottom: 4px; }
     .hero-option .name { font-weight: bold; color: var(--blue); font-size: 0.95rem; }
     .hero-option .perk { font-size: 0.78rem; color: var(--text-sub); margin-top: 4px; }
   </style>
@@ -457,17 +448,15 @@
 <body>
 
   <div class="app-container">
-    <!-- 頂部排位與分數 HUD -->
     <div class="top-hud">
-      <div class="rank-pill" id="rank-badge">🥉 青銅學徒 I (0 RP)</div>
+      <div class="rank-pill" id="rank-badge">🥉 青銅學徒 (0 RP)</div>
       <div class="score-group">
         <div class="stat-badge" style="color: var(--green);">總分: <span id="score-val">0</span></div>
         <div class="stat-badge" style="color: var(--gold);">連勝: <span id="streak-val">0</span> 🔥</div>
-        <button class="stat-badge" style="cursor:pointer; color:var(--blue);" onclick="openWordManager()">📂 換生詞庫</button>
+        <button class="stat-badge" style="cursor:pointer; color:var(--blue);" onclick="openMenu()">📚 切換單元分類</button>
       </div>
     </div>
 
-    <!-- 排位升級進度條 -->
     <div class="rank-progress-wrap">
       <div class="rank-progress-label">
         <span id="current-tier-name">目前段位：青銅學徒</span>
@@ -478,7 +467,6 @@
       </div>
     </div>
 
-    <!-- 英雄 vs 怪物舞台 -->
     <div class="arena-stage">
       <div class="fighter-card" id="hero-card">
         <div class="funny-avatar" id="hero-emoji">🦸‍♂️</div>
@@ -497,53 +485,51 @@
       </div>
     </div>
 
-    <!-- 聽音串字區 -->
     <div class="spelling-card">
+      <div class="category-tag" id="word-category">Good Choice - People</div>
       <div class="word-visual-box">
-        <div class="word-emoji" id="word-emoji">🍎</div>
+        <div class="word-emoji" id="word-emoji">🏭</div>
         <div>
-          <div style="font-size: 0.85rem; color: var(--text-sub);">請聽發音並拼出英文單字</div>
-          <div class="word-meaning" id="word-meaning">蘋果</div>
+          <div class="word-meaning" id="word-meaning">製造商 / 廠商</div>
+          <div class="word-eng-hint" id="word-eng-def"></div>
         </div>
       </div>
 
-      <!-- 語音與提示按鈕 -->
       <div class="audio-controls">
-        <button class="btn-voice" onclick="speakWord(1.0)">🔊 朗讀生詞</button>
+        <button class="btn-voice" onclick="speakWord(0.95)">🔊 朗讀生詞</button>
         <button class="btn-voice btn-slow" onclick="speakWord(0.6)">🐌 慢速拼讀</button>
         <button class="btn-voice btn-hint" onclick="useLetterHint()">💡 提示一個字母 (-10分)</button>
       </div>
 
-      <!-- 動態串字格子 -->
       <div class="letter-slots" id="letter-slots"></div>
 
-      <!-- 輸入框 -->
       <div class="input-row">
-        <input type="text" id="spell-input" placeholder="在這裡輸入英文字母..." autocomplete="off" spellcheck="false" />
+        <input type="text" id="spell-input" placeholder="輸入英文字母（有空格請按空白鍵）..." autocomplete="off" spellcheck="false" />
         <button class="btn-attack" onclick="submitSpelling()">⚔️ 攻擊</button>
       </div>
 
       <div class="feedback-msg" id="feedback-msg"></div>
     </div>
 
-    <!-- 開始畫面 / 上傳生詞檔案畫面 -->
+    <!-- 開始與分類選擇畫面 -->
     <div class="overlay" id="start-overlay">
-      <h1>⚔️ 英雄串字排位賽</h1>
-      <p>聽英文發音、看有趣圖示，正確串出單字就能發動攻擊並提升排位段位！</p>
+      <h1>⚔️ Good Choice 英雄串字排位賽</h1>
+      <p>已匯入「Good Choice」全部 34 個課堂生詞！請選擇要練習的分類與出戰英雄：</p>
 
-      <div class="upload-box">
-        <label for="file-upload">📁 上傳生詞檔案 (.txt / .csv)</label>
-        <input type="file" id="file-upload" accept=".txt,.csv" style="display:none;" onchange="handleFileUpload(event)" />
-        <div style="font-size: 0.82rem; color: var(--text-sub);">
-          或在下方直接貼上生詞（每行一組，格式：<b>英文, 中文意思</b>，例如：<code>dragon, 巨龍</code>）：
-        </div>
-        <textarea id="custom-words-text" placeholder="apple, 蘋果&#10;banana, 香蕉&#10;elephant, 大象"></textarea>
-        <div style="font-size: 0.8rem; color: var(--green); margin-top: 6px;" id="word-count-status">
-          目前詞庫：已載入 20 個預設有趣生詞
+      <div class="category-select-box">
+        <div style="font-size: 0.9rem; font-weight: bold; color: var(--blue);">📂 選擇練習範圍：</div>
+        <div class="cat-btns" id="cat-buttons">
+          <button class="cat-btn active" onclick="selectCategory('ALL', this)">🌟 全部生詞 (34詞)</button>
+          <button class="cat-btn" onclick="selectCategory('People', this)">👤 人物 (People)</button>
+          <button class="cat-btn" onclick="selectCategory('Advertisements', this)">📺 廣告 (Ads)</button>
+          <button class="cat-btn" onclick="selectCategory('Verbs', this)">🏃 動詞 (Verbs)</button>
+          <button class="cat-btn" onclick="selectCategory('Products', this)">🛍️ 商品 (Products)</button>
+          <button class="cat-btn" onclick="selectCategory('Adjectives', this)">✨ 形容詞 (Adj.)</button>
+          <button class="cat-btn" onclick="selectCategory('Words & Meanings', this)">📖 字義 (Meanings)</button>
         </div>
       </div>
 
-      <div style="font-weight: bold; margin-bottom: 10px; color: var(--gold);">👇 選擇你的出戰英雄開始排位：</div>
+      <div style="font-weight: bold; margin-bottom: 10px; color: var(--gold);">👇 點擊英雄開始排位對戰：</div>
       <div class="hero-grid">
         <div class="hero-option" onclick="startGame('super')">
           <div class="emoji">🦸‍♂️</div>
@@ -558,14 +544,71 @@
         <div class="hero-option" onclick="startGame('wizard')">
           <div class="emoji">🧙‍♀️</div>
           <div class="name">星光女巫</div>
-          <div class="perk">智慧型：每題免費自動提示第 1 個字母</div>
+          <div class="perk">智慧型：每題免費提示第 1 個字母</div>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    // ================= 1. 排位段位設定 =================
+    // ================= 1. 根據你上傳的兩張講義整理之「Good Choice」完整生詞庫 =================
+    const GOOD_CHOICE_WORDS = [
+      // Page 1 - A. People (nouns)
+      { word: "manufacturers", meaning: "製造商 / 工廠生產者", def: "People (nouns)", emoji: "🏭", cat: "People" },
+      { word: "salesperson", meaning: "售貨員 / 店員", def: "People (nouns)", emoji: "🧑‍💼", cat: "People" },
+      { word: "consumer", meaning: "消費者", def: "People (nouns)", emoji: "🛍️", cat: "People" },
+      { word: "customer", meaning: "顧客", def: "People (nouns)", emoji: "🙋‍♀️", cat: "People" },
+      { word: "film producer", meaning: "電影製片人", def: "People (nouns)", emoji: "🎬", cat: "People" },
+      { word: "detective", meaning: "偵探", def: "People (nouns)", emoji: "🕵️‍♂️", cat: "People" },
+
+      // Page 1 - B. Advertisements
+      { word: "on the television", meaning: "在電視上", def: "Advertisements", emoji: "📺", cat: "Advertisements" },
+      { word: "in the magazines", meaning: "在雜誌裡", def: "Advertisements", emoji: "📖", cat: "Advertisements" },
+      { word: "in the streets", meaning: "在街道上", def: "Advertisements", emoji: "🏙️", cat: "Advertisements" },
+      { word: "on the websites", meaning: "在網站上", def: "Advertisements", emoji: "💻", cat: "Advertisements" },
+
+      // Page 1 - C. Verbs
+      { word: "twist", meaning: "扭轉 / 纏繞", def: "Verbs", emoji: "🪢", cat: "Verbs" },
+      { word: "dip", meaning: "蘸 / 沾醬", def: "Verbs", emoji: "🧀", cat: "Verbs" },
+      { word: "compare", meaning: "比較", def: "Verbs", emoji: "⚖️", cat: "Verbs" },
+      { word: "tear", meaning: "撕開 / 撕破", def: "Verbs", emoji: "📄", cat: "Verbs" },
+      { word: "fix", meaning: "修理", def: "Verbs", emoji: "🔧", cat: "Verbs" },
+      { word: "check", meaning: "檢查 / 確認", def: "Verbs", emoji: "✅", cat: "Verbs" },
+
+      // Page 2 - A. Products (nouns)
+      { word: "products", meaning: "產品 / 商品", def: "Products (nouns)", emoji: "📦", cat: "Products" },
+      { word: "sports", meaning: "運動用品", def: "Products - sports", emoji: "🏀", cat: "Products" },
+      { word: "sneakers", meaning: "運動鞋 / 波鞋", def: "Products - sports", emoji: "👟", cat: "Products" },
+      { word: "backpack", meaning: "背包 / 書包", def: "Products - sports", emoji: "🎒", cat: "Products" },
+      { word: "household goods", meaning: "家居用品", def: "Products - household", emoji: "🧹", cat: "Products" },
+      { word: "bleach", meaning: "漂白水", def: "Products - household", emoji: "🧴", cat: "Products" },
+      { word: "shampoo", meaning: "洗髮水", def: "Products - household", emoji: "🧼", cat: "Products" },
+      { word: "electric appliances", meaning: "家庭電器", def: "Products - electric", emoji: "🔌", cat: "Products" },
+      { word: "fridge", meaning: "雪櫃 / 冰箱", def: "Products - electric", emoji: "🧊", cat: "Products" },
+      { word: "washing machine", meaning: "洗衣機", def: "Products - electric", emoji: "🧺", cat: "Products" },
+      { word: "health and beauty", meaning: "健康與美容用品", def: "Products - beauty", emoji: "💄", cat: "Products" },
+      { word: "sunblock", meaning: "防曬霜", def: "Products - beauty", emoji: "☀️", cat: "Products" },
+      { word: "mask", meaning: "口罩 / 面膜", def: "Products - beauty", emoji: "😷", cat: "Products" },
+
+      // Page 2 - B. Adjectives
+      { word: "waterproof", meaning: "防水的", def: "Adjectives", emoji: "📱", cat: "Adjectives" },
+      { word: "healthy", meaning: "健康的", def: "Adjectives", emoji: "🥗", cat: "Adjectives" },
+      { word: "smart", meaning: "聰明的", def: "Adjectives", emoji: "🤓", cat: "Adjectives" },
+      { word: "wonderful", meaning: "極好的 / 精彩的", def: "Adjectives", emoji: "🤩", cat: "Adjectives" },
+
+      // Page 2 - C. Words & Meanings
+      { word: "vacations", meaning: "假期", def: "Meaning: holidays", emoji: "🏖️", cat: "Words & Meanings" },
+      { word: "decision", meaning: "決定", def: "Meaning: a choice", emoji: "🤔", cat: "Words & Meanings" },
+      { word: "quality", meaning: "品質 / 質素", def: "Meaning: how good or bad something is", emoji: "🏅", cat: "Words & Meanings" },
+      { word: "factory", meaning: "工廠", def: "Meaning: building where goods are made", emoji: "🏭", cat: "Words & Meanings" },
+      { word: "pressure", meaning: "壓力 / 推力", def: "Meaning: to push or force", emoji: "🗜️", cat: "Words & Meanings" },
+      { word: "design", meaning: "設計", def: "Meaning: to make or draw plans", emoji: "✏️", cat: "Words & Meanings" },
+      { word: "cost", meaning: "花費 / 價錢", def: "Meaning: require payment", emoji: "💰", cat: "Words & Meanings" },
+      { word: "safe", meaning: "安全的", def: "Meaning: not in danger", emoji: "🛡️", cat: "Words & Meanings" },
+      { word: "visual", meaning: "視覺的", def: "Meaning: having to do with seeing", emoji: "👀", cat: "Words & Meanings" },
+      { word: "probably", meaning: "大概 / 可能", def: "Meaning: maybe", emoji: "🤷‍♂️", cat: "Words & Meanings" }
+    ];
+
     const RANKS = [
       { name: "青銅學徒", icon: "🥉", minRp: 0 },
       { name: "白銀騎士", icon: "🥈", minRp: 100 },
@@ -574,51 +617,24 @@
       { name: "傳說串字王者", icon: "👑", minRp: 700 }
     ];
 
-    // 有趣的怪物輪替清單
     const BOSSES = [
-      { name: "迷糊鬼臉怪", emoji: "🤪", hp: 50 },
-      { name: "愛吃字母怪", emoji: "👾", hp: 70 },
-      { name: "瞌睡大章魚", emoji: "🐙", hp: 90 },
-      { name: "噴火小恐龍", emoji: "🐲", hp: 110 },
-      { name: "外星拼字王", emoji: "👽", hp: 140 }
+      { name: "迷糊鬼臉怪", emoji: "🤪", hp: 55 },
+      { name: "愛吃字母怪", emoji: "👾", hp: 75 },
+      { name: "瞌睡大章魚", emoji: "🐙", hp: 95 },
+      { name: "噴火小恐龍", emoji: "🐲", hp: 115 },
+      { name: "外星拼字王", emoji: "👽", hp: 145 }
     ];
 
-    // 內建生詞庫與對應有趣圖示
-    const DEFAULT_WORDS = [
-      { word: "apple", meaning: "蘋果", emoji: "🍎" },
-      { word: "banana", meaning: "香蕉", emoji: "🍌" },
-      { word: "rabbit", meaning: "兔子", emoji: "🐰" },
-      { word: "monkey", meaning: "猴子", emoji: "🐵" },
-      { word: "turtle", meaning: "烏龜", emoji: "🐢" },
-      { word: "rocket", meaning: "火箭", emoji: "🚀" },
-      { word: "castle", meaning: "城堡", emoji: "🏰" },
-      { word: "dragon", meaning: "巨龍", emoji: "🐉" },
-      { word: "pirate", meaning: "海盜", emoji: "🏴‍☠️" },
-      { word: "robot", meaning: "機器人", emoji: "🤖" },
-      { word: "rainbow", meaning: "彩虹", emoji: "🌈" },
-      { word: "penguin", meaning: "企鵝", emoji: "🐧" },
-      { word: "hamburger", meaning: "漢堡", emoji: "🍔" },
-      { word: "strawberry", meaning: "草莓", emoji: "🍓" },
-      { word: "dolphin", meaning: "海豚", emoji: "🐬" },
-      { word: "unicorn", meaning: "獨角獸", emoji: "🦄" },
-      { word: "wizard", meaning: "巫師", emoji: "🧙‍♂️" },
-      { word: "trophy", meaning: "獎盃", emoji: "🏆" },
-      { word: "volcano", meaning: "火山", emoji: "🌋" },
-      { word: "astronaut", meaning: "太空人", emoji: "🧑‍🚀" }
-    ];
+    let selectedCat = 'ALL';
+    let activePool = [...GOOD_CHOICE_WORDS];
 
-    // 隨機趣味圖示池（當上傳的自訂生詞沒有指定圖示時使用）
-    const FUN_EMOJIS = ["🌟", "🎯", "🎈", "🎪", "🎨", "🧩", "🎲", "🦊", "🐼", "🦁", "🐸", "🦄", "🍕", "🍩", "🛸"];
-
-    // ================= 2. 遊戲狀態 =================
-    let wordPool = [...DEFAULT_WORDS];
     let state = {
       heroType: 'super',
       heroHp: 100,
       heroMaxHp: 100,
       bossIdx: 0,
-      bossHp: 50,
-      bossMaxHp: 50,
+      bossHp: 55,
+      bossMaxHp: 55,
       score: 0,
       rp: 0,
       streak: 0,
@@ -627,57 +643,22 @@
       usedWords: []
     };
 
-    // ================= 3. 上傳與解析生詞檔案 =================
-    function handleFileUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        document.getElementById('custom-words-text').value = e.target.result;
-        parseCustomWords();
-      };
-      reader.readAsText(file, 'UTF-8');
-    }
-
-    function parseCustomWords() {
-      const rawText = document.getElementById('custom-words-text').value.trim();
-      if (!rawText) {
-        wordPool = [...DEFAULT_WORDS];
-        document.getElementById('word-count-status').textContent = `目前詞庫：已載入 ${wordPool.length} 個預設有趣生詞`;
-        return;
-      }
-
-      const lines = rawText.split(/\r?\n/);
-      const parsed = [];
-      lines.forEach((line, i) => {
-        const clean = line.trim();
-        if (!clean) return;
-        // 支援逗號、Tab、破折號分隔英文與中文
-        const parts = clean.split(/[,，\t\-]+/);
-        const eng = parts[0].trim().replace(/[^a-zA-Z]/g, '').toLowerCase();
-        const chn = parts[1] ? parts[1].trim() : "請聽發音串出單字";
-        if (eng.length >= 2) {
-          // 檢查預設庫有沒有對應圖示
-          const foundDefault = DEFAULT_WORDS.find(d => d.word === eng);
-          const emoji = foundDefault ? foundDefault.emoji : FUN_EMOJIS[i % FUN_EMOJIS.length];
-          parsed.push({ word: eng, meaning: chn, emoji: emoji });
-        }
-      });
-
-      if (parsed.length > 0) {
-        wordPool = parsed;
-        document.getElementById('word-count-status').textContent = `✅ 成功匯入 ${wordPool.length} 個自訂生詞！`;
+    function selectCategory(cat, btnEl) {
+      selectedCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      if (cat === 'ALL') {
+        activePool = [...GOOD_CHOICE_WORDS];
+      } else {
+        activePool = GOOD_CHOICE_WORDS.filter(item => item.cat === cat);
       }
     }
 
-    document.getElementById('custom-words-text').addEventListener('input', parseCustomWords);
-
-    function openWordManager() {
+    function openMenu() {
       document.getElementById('start-overlay').classList.remove('hidden');
     }
 
-    // ================= 4. 語音朗讀 =================
-    function speakWord(rate = 1.0) {
+    function speakWord(rate = 0.95) {
       if (!state.currentItem || !('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(state.currentItem.word);
@@ -687,9 +668,7 @@
       document.getElementById('spell-input').focus();
     }
 
-    // ================= 5. 遊戲流程與戰鬥邏輯 =================
     function startGame(heroType) {
-      parseCustomWords();
       state.heroType = heroType;
       state.score = 0;
       state.rp = 0;
@@ -728,25 +707,26 @@
     }
 
     function nextWord() {
-      if (state.usedWords.length >= wordPool.length) {
+      if (state.usedWords.length >= activePool.length) {
         state.usedWords = [];
       }
       let candidate;
       do {
-        candidate = wordPool[Math.floor(Math.random() * wordPool.length)];
-      } while (state.usedWords.includes(candidate.word) && wordPool.length > 1);
+        candidate = activePool[Math.floor(Math.random() * activePool.length)];
+      } while (state.usedWords.includes(candidate.word) && activePool.length > 1);
 
       state.usedWords.push(candidate.word);
       state.currentItem = candidate;
       state.revealedIndices = [];
 
-      // 星光女巫被動技能：自動提示第 1 個字母
       if (state.heroType === 'wizard') {
         state.revealedIndices.push(0);
       }
 
+      document.getElementById('word-category').textContent = `Good Choice - ${candidate.cat}`;
       document.getElementById('word-emoji').textContent = candidate.emoji;
       document.getElementById('word-meaning').textContent = candidate.meaning;
+      document.getElementById('word-eng-def').textContent = candidate.def;
       document.getElementById('feedback-msg').textContent = '';
 
       const input = document.getElementById('spell-input');
@@ -757,7 +737,6 @@
       setTimeout(() => speakWord(0.95), 250);
     }
 
-    // 渲染串字格子與即時對錯顏色
     function renderSlots(typed) {
       const container = document.getElementById('letter-slots');
       container.innerHTML = '';
@@ -765,8 +744,14 @@
 
       for (let i = 0; i < target.length; i++) {
         const div = document.createElement('div');
-        div.className = 'slot';
+        if (target[i] === ' ') {
+          div.className = 'slot space-slot';
+          div.textContent = ' ';
+          container.appendChild(div);
+          continue;
+        }
 
+        div.className = 'slot';
         if (i < typed.length) {
           div.textContent = typed[i];
           if (typed[i].toLowerCase() === target[i].toLowerCase()) {
@@ -785,11 +770,11 @@
     }
 
     document.getElementById('spell-input').addEventListener('input', (e) => {
-      const val = e.target.value.replace(/[^a-zA-Z]/g, '');
+      // 保留英文字母與空格（支援片語如 film producer）
+      const val = e.target.value.replace(/[^a-zA-Z ]/g, '');
       e.target.value = val;
       renderSlots(val);
 
-      // 如果完整拼對，自動觸發攻擊，打字更流暢！
       if (val.toLowerCase() === state.currentItem.word.toLowerCase()) {
         setTimeout(submitSpelling, 180);
       }
@@ -802,7 +787,7 @@
     function useLetterHint() {
       const target = state.currentItem.word;
       for (let i = 0; i < target.length; i++) {
-        if (!state.revealedIndices.includes(i)) {
+        if (target[i] !== ' ' && !state.revealedIndices.includes(i)) {
           state.revealedIndices.push(i);
           state.score = Math.max(0, state.score - 10);
           renderSlots(document.getElementById('spell-input').value);
@@ -815,14 +800,13 @@
 
     function submitSpelling() {
       const inputEl = document.getElementById('spell-input');
-      const typed = inputEl.value.trim().toLowerCase();
+      const typed = inputEl.value.trim().toLowerCase().replace(/\s+/g, ' ');
       const target = state.currentItem.word.toLowerCase();
       if (!typed) return;
 
       if (typed === target) {
-        // 串字正確！發動英雄攻擊
         state.streak++;
-        const baseDmg = 20 + target.length * 3;
+        const baseDmg = 20 + target.length * 2;
         const streakBonus = state.streak * 4;
         const totalDmg = state.heroType === 'super' ? baseDmg + streakBonus + 5 : baseDmg + streakBonus;
 
@@ -850,7 +834,6 @@
 
         setTimeout(nextWord, 950);
       } else {
-        // 串字錯誤：怪物反擊，並朗讀正確單字幫助記憶
         state.streak = 0;
         const bossDmg = 15;
         state.heroHp = Math.max(0, state.heroHp - bossDmg);
@@ -868,7 +851,6 @@
       }
     }
 
-    // ================= 6. 更新排位與血條 UI =================
     function updateHUD() {
       document.getElementById('score-val').textContent = state.score;
       document.getElementById('streak-val').textContent = state.streak;
@@ -879,7 +861,6 @@
       document.getElementById('boss-hp-bar').style.width = `${(state.bossHp / state.bossMaxHp) * 100}%`;
       document.getElementById('boss-hp-text').textContent = `HP: ${state.bossHp} / ${state.bossMaxHp}`;
 
-      // 計算目前排位段位
       let currentRank = RANKS[0];
       let nextRank = RANKS[1];
       for (let i = 0; i < RANKS.length; i++) {
